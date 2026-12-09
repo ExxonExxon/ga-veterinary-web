@@ -1,0 +1,153 @@
+---
+// /projects/ — port of the committed src/projects.html.
+//
+// Structure, copy and image contract are identical to the hand-written page:
+// shared hero, "Saving wildlife", the 16-card grid, the centred "Provide
+// assistance" band, then the catalogue card. Every card image (plus the
+// catalogue cover) keeps `data-lightbox` and its exact alt, because
+// src/scripts/main.js binds to `img[data-lightbox]` after hydration, copies
+// `alt` into the overlay caption and uses `currentSrc` for the enlargement.
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Button from '../components/Button.astro';
+import Card from '../components/Card.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+import { catalogue, projects } from '../data/projects';
+import { projectsJsonLd } from '../data/projectsStructuredData';
+import { links } from '../data/site';
+
+const title = 'Veterinary Engineering Projects | GA Medical Veterinary';
+const description =
+  'Explore pioneering veterinary engineering: custom pelvic implants, micro fixation pins, laryngoscope blades, and surgical instruments for wildlife.';
+const ogDescription =
+  'Explore pioneering veterinary engineering projects including custom pelvic implants, micro fixation pins, laryngoscope blades, and surgical instruments for wildlife.';
+const twitterDescription =
+  'Explore pioneering veterinary engineering projects including custom pelvic implants, micro fixation pins, and surgical instruments for wildlife.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/projects/"
+  ogImage="https://gamedical.com.au/src/assets/images/projects/sun-bear-implant.jpg"
+  ogImageWidth={1024}
+  ogImageHeight={576}
+  ogTitle={title}
+  ogDescription={ogDescription}
+  twitterTitle={title}
+  twitterDescription={twitterDescription}
+  bodyClass="bg-paper on-dark-hero"
+>
+  <Fragment slot="jsonld">
+    {projectsJsonLd.map((block) => <JsonLd data={block} />)}
+  </Fragment>
+
+  <Fragment slot="hero">
+    <Hero variant="page" title="Projects">
+      <p class="text-lg md:text-xl text-paper/85 leading-relaxed max-w-2xl">
+        Surgical instruments, orthopaedic devices, consumables and apparatus for wildlife, marine
+        mammals, reptiles, fish, and birds.
+      </p>
+    </Hero>
+  </Fragment>
+
+  <section class="space-y-12">
+    <SectionHead title='Saving <span class="italic font-normal">wildlife</span>' />
+    <div class="max-w-3xl space-y-6 text-ink/90 leading-relaxed">
+      <p>
+        I develop custom veterinary medical devices for animals that most companies won't touch,
+        because it's not "cost effective" for them. Most of my projects are for a single animal or
+        a small group.
+      </p>
+    </div>
+  </section>
+
+  <section class="mt-36 md:mt-56 space-y-12 md:space-y-16">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+      <SectionHead title='Veterinary <span class="italic font-normal">engineering</span>' />
+      <p class="micro-label shrink-0 hidden md:block">Click any image to enlarge</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 md:gap-8">
+      {
+        projects.map((project) => (
+          <Card
+            tag="article"
+            class="group overflow-hidden transition-all duration-300 hover:border-ink/20 hover:shadow-cardHover"
+          >
+            <div class="card-media rounded-none border-b border-line aspect-video">
+              <img
+                src={project.image.src}
+                alt={project.title}
+                class="media-img w-full h-full object-cover"
+                width={project.width}
+                height={project.height}
+                loading="lazy"
+                data-lightbox
+              />
+            </div>
+            <div class="p-6 space-y-2">
+              <h3 class="font-serif text-xl font-medium tracking-tight leading-snug">
+                {project.title}
+              </h3>
+              <p class="text-inkDim text-[15px] leading-relaxed" set:html={project.body} />
+            </div>
+          </Card>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mt-36 md:mt-56 space-y-12 text-center">
+    <div class="max-w-3xl mx-auto space-y-6 text-ink/90 leading-relaxed">
+      <p>
+        The design, engineering and development is mostly self-funded, so there's a limit to what I
+        can take on. The process is slow and expensive, and I wish I could do more. You can help
+        too. With more support, I could get veterinarians the devices they need to make their
+        animals' lives better.
+      </p>
+    </div>
+    <div class="flex justify-center">
+      <Button variant="primary" href={links.donate} label="Provide assistance" external />
+    </div>
+  </section>
+
+  <section class="mt-36 md:mt-56">
+    <Card class="p-8 md:p-14">
+      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+        <div class="space-y-8 lg:w-3/5 lg:order-2">
+          <h2
+            class="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.12]"
+          >
+            Catalogued <span class="italic font-normal">products</span>
+          </h2>
+          <p class="text-lg md:text-xl text-inkDim leading-relaxed">
+            My catalogued instruments and apparatus are either in stock or produced on demand. I
+            revise the designs as I learn what works in surgery, and I keep them affordable.
+          </p>
+          <div class="space-y-6 pt-2">
+            <p class="text-ink font-semibold uppercase tracking-[0.14em] text-[12px]">
+              Request my current PDF catalogue
+            </p>
+            <Button variant="primary" href="/contact/" label="Contact for catalogue" />
+          </div>
+        </div>
+        <div class="w-3/4 md:w-2/5 shrink-0 lg:order-1">
+          <figure class="card-media shadow-card">
+            <img
+              src={catalogue.image.src}
+              alt={catalogue.alt}
+              class="media-img w-full h-full object-cover"
+              width={catalogue.width}
+              height={catalogue.height}
+              loading="lazy"
+              data-lightbox
+            />
+          </figure>
+        </div>
+      </div>
+    </Card>
+  </section>
+</BaseLayout>
