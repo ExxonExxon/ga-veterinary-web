@@ -1,0 +1,243 @@
+---
+// /about/ — ported from the committed src/about.html.
+// Same copy, same classes, same layout. The head values are copied field for
+// field from about.html except the canonical URL, which follows the Astro
+// route (/about/) rather than the old file name (/about.html).
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Card from '../components/Card.astro';
+import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+import giriusPortrait from '../assets/images/girius-portrait.jpg';
+import news1 from '../assets/images/news1.jpg';
+import news2 from '../assets/images/news2.webp';
+import news3 from '../assets/images/news3.jpg';
+import news4 from '../assets/images/news4.webp';
+import news5 from '../assets/images/news5.webp';
+import news6 from '../assets/images/news6.webp';
+
+import { links } from '../data/site';
+import { aboutFacts } from '../data/aboutFacts';
+import { whatIDo } from '../data/whatIDo';
+import { pressItems } from '../data/press';
+import { aboutJsonLd } from '../data/aboutStructuredData';
+
+const pressImages: Record<string, string> = {
+  'news1.jpg': news1.src,
+  'news2.webp': news2.src,
+  'news3.jpg': news3.src,
+  'news4.webp': news4.src,
+  'news5.webp': news5.src,
+  'news6.webp': news6.src,
+};
+
+const title = 'About GA Medical Veterinary | Custom Wildlife Surgical Devices';
+const description =
+  'Meet Girius Antanaitis, founder and industrial designer at GA Medical Veterinary. He creates custom surgical instruments for wildlife and exotic animals.';
+const ogDescription =
+  'Learn about Girius Antanaitis and GA Medical Veterinary. Discover how industrial design expertise is applied to create custom surgical instruments for wildlife, marine mammals, and exotic animals.';
+const twitterDescription =
+  'Learn about Girius Antanaitis and GA Medical Veterinary. Discover how industrial design expertise is applied to create custom surgical instruments for wildlife.';
+
+// about.html points og:image / twitter:image at the portrait source path.
+const ogImage = 'https://gamedical.com.au/src/assets/images/girius-portrait.jpg';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/about/"
+  ogImage={ogImage}
+  ogImageWidth={495}
+  ogImageHeight={698}
+  ogType="website"
+  ogTitle={title}
+  ogDescription={ogDescription}
+  twitterTitle={title}
+  twitterDescription={twitterDescription}
+  bodyClass="bg-paper on-dark-hero"
+>
+  <Fragment slot="jsonld">
+    {aboutJsonLd.map((block) => <JsonLd data={block} />)}
+  </Fragment>
+
+  <Fragment slot="hero">
+    <Hero variant="page" title='About <span class="italic font-normal">me</span>' />
+  </Fragment>
+
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+    <div class="lg:col-span-9 space-y-12">
+      <div class="space-y-6">
+        <h2 class="font-serif text-4xl md:text-5xl font-medium tracking-tight leading-[1.12]">
+          GA Medical Veterinary <span class="italic font-normal">&amp; me</span>
+        </h2>
+      </div>
+      <div class="space-y-6 text-ink/90 leading-relaxed max-w-3xl">
+        <p>
+          GA Medical Veterinary is my self-run micro business that develops custom veterinary
+          instruments. I specialise in medical devices for wildlife, marine mammals, fish and avian
+          patients, which is to say animals that most companies will not service because they aren't
+          commercially viable. I donate a lot of my time to that design and development work. The
+          truth is, many of the devices I make never pay themselves off. The time, development,
+          engineering and production costs add up.
+        </p>
+        <p>
+          I do this because no one else does. I love the challenge, and seeing my devices help animals
+          that would otherwise suffer, be half treated, or worst of all, die.
+        </p>
+        <p class="text-xl md:text-2xl text-ink">So I am here to help.</p>
+        <p>
+          My journey started when I approached a few zoos in Australia and asked whether there were
+          any surgical instruments I could help develop. The answer was yes: there's a heap of things
+          that can be made to help wildlife. What I found is that most wildlife and avian patients are
+          treated with instruments designed for humans. They don't fit, they don't work properly, and
+          at best they do a fraction of what they should. Only a handful of devices are actually made
+          for animals, and those are for the pets and livestock that generate profits: cats, dogs,
+          horses.
+        </p>
+        <p>
+          There are a lot of design projects on the go for wildlife healthcare. When I finish one, two
+          more tend to pop up. More funding would let me build them all, but most are self-funded, so
+          I do what I can. I try never to say no to a project that I know will help an animal.
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-3 max-w-sm lg:ml-auto">
+      <div class="space-y-8">
+        <figure class="card-media shadow-card">
+          <img
+            src={giriusPortrait.src}
+            alt="Girius Antanaitis"
+            class="media-img w-full h-full object-cover"
+            width="495"
+            height="698"
+            loading="lazy"
+          />
+        </figure>
+        <div class="space-y-6">
+          <div class="space-y-3">
+            <p class="font-serif text-2xl font-medium tracking-tight">Girius Antanaitis</p>
+            <div class="h-px w-12 bg-line"></div>
+          </div>
+          <ul class="space-y-3 pt-2">
+            {
+              aboutFacts.map((fact) => (
+                <li class="flex items-start gap-3 text-ink/90 text-[15px] leading-relaxed">
+                  <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+                  <span>{fact}</span>
+                </li>
+              ))
+            }
+            <li class="flex items-start gap-3 text-[15px] leading-relaxed">
+              <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
+              <a
+                href="/projects/"
+                class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent transition-all">See projects</a
+              >
+            </li>
+          </ul>
+          <div class="space-y-6 pt-4">
+            <div class="flex items-center gap-4">
+              <a
+                href={links.instagram}
+                target="_blank"
+                aria-label="Girius Instagram (opens in new tab)"
+                class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+              >
+                <Icon name="instagram" />
+              </a>
+              <a
+                href={links.facebook}
+                target="_blank"
+                aria-label="Girius Facebook (opens in new tab)"
+                class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+              >
+                <Icon name="facebook" />
+              </a>
+              <a
+                href={links.linkedin}
+                target="_blank"
+                aria-label="Girius LinkedIn (opens in new tab)"
+                class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+              >
+                <Icon name="linkedin" />
+              </a>
+            </div>
+            <a
+              href={links.donate}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary w-full lg:w-auto">Donate</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-i-do" class="mt-36 md:mt-56 space-y-12 md:space-y-16">
+    <SectionHead
+      title='What I <span class="italic font-normal">do</span>'
+      lede="Custom-engineered surgical instruments for wildlife and marine species."
+    />
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+      {
+        whatIDo.map((item) => (
+          <Card class="group p-8 md:p-9 transition-all duration-300 hover:border-ink/20 hover:shadow-cardHover">
+            <div class="w-12 h-12 rounded-xl bg-accentTint text-accent font-serif text-lg font-medium flex items-center justify-center mb-6">
+              {item.n}
+            </div>
+            <h3 class="font-serif text-xl md:text-[1.35rem] font-medium tracking-tight leading-snug mb-3">
+              {item.title}
+            </h3>
+            <p class="text-inkDim leading-relaxed text-[15px] md:text-base">{item.body}</p>
+          </Card>
+        ))
+      }
+    </div>
+  </section>
+
+  <section id="news" class="mt-36 md:mt-56 space-y-12 md:space-y-16">
+    <SectionHead title='GA Veterinary <span class="italic font-normal">in the news</span>' />
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+      {
+        pressItems.map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group block space-y-5"
+          >
+            <figure class="card-media">
+              <img
+                src={pressImages[item.img]}
+                alt={item.alt}
+                class="media-img w-full h-full object-cover"
+                width={item.width}
+                height={item.height}
+                loading="lazy"
+              />
+            </figure>
+            <div class="space-y-3 px-1">
+              <h3 class="font-serif text-xl font-medium tracking-tight transition-colors duration-300 group-hover:text-accent">
+                {item.publisher}
+              </h3>
+              <p class="text-inkDim text-[15px] leading-relaxed">{item.body}</p>
+              <span class="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-accent pt-1">
+                Read article{' '}
+                <Icon
+                  name="arrow"
+                  class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform"
+                />
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

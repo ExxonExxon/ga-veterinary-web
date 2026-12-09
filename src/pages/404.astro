@@ -1,0 +1,116 @@
+---
+// /404.html — ported from the committed src/404.html.
+// No hero: the page sets the paper body class and centres a stack inside main.
+// Astro emits this route at the site root as 404.html, so the canonical URL is
+// the same one the hand-written page carried.
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+const title = 'Page Not Found | GA Medical Veterinary';
+const description =
+  "Page not found. The page you're looking for has moved or no longer exists. Return to GA Medical Veterinary to explore custom wildlife surgery.";
+const ogDescription = 'The page you are looking for could not be found.';
+
+// Structured data copied field for field from src/404.html: Organization,
+// WebPage, BreadcrumbList, WebSite — nothing else.
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://gamedical.com.au/#organization',
+  name: 'GA Medical Veterinary',
+  url: 'https://gamedical.com.au/',
+  logo: 'https://gamedical.com.au/logo.png',
+  description:
+    'I design and build custom surgical devices and instruments for wildlife, marine mammals, fish, and birds.',
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+61-421-238-399',
+    contactType: 'sales',
+    email: 'info@gamedical.com.au',
+  },
+  sameAs: [
+    'https://www.instagram.com/ga_veterinary/',
+    'https://www.facebook.com/gamedicalveterinary/',
+    'https://au.linkedin.com/in/giriusantanaitis',
+  ],
+};
+
+const webPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': 'https://gamedical.com.au/404.html#webpage',
+  url: 'https://gamedical.com.au/404.html',
+  name: 'Page Not Found | GA Medical Veterinary',
+  description: 'The page you are looking for could not be found.',
+  isPartOf: {
+    '@type': 'WebSite',
+    '@id': 'https://gamedical.com.au/#website',
+  },
+  about: {
+    '@id': 'https://gamedical.com.au/#organization',
+  },
+};
+
+const breadcrumbList = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  '@id': 'https://gamedical.com.au/404.html#breadcrumb',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Home',
+      item: 'https://gamedical.com.au/',
+    },
+  ],
+};
+
+const webSite = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': 'https://gamedical.com.au/#website',
+  name: 'GA Medical Veterinary',
+  url: 'https://gamedical.com.au/',
+};
+
+const jsonLd = [organization, webPage, breadcrumbList, webSite];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/404.html"
+  ogType="website"
+  ogTitle={title}
+  ogDescription={ogDescription}
+  twitterTitle={title}
+  twitterDescription={ogDescription}
+  robots="noindex, follow"
+  bodyClass="bg-paper"
+  mainClass="flex-grow flex items-center justify-center pt-36 md:pt-44 pb-24"
+>
+  <Fragment slot="jsonld">
+    {jsonLd.map((block) => <JsonLd data={block} />)}
+  </Fragment>
+
+  <section class="relative w-full min-h-[60vh] flex items-center justify-center">
+    <div class="relative z-10 max-w-2xl mx-auto px-6 text-center">
+      <div class="space-y-8">
+        <p class="micro-label">Error 404</p>
+        <h1 class="font-serif text-7xl md:text-8xl font-medium tracking-tight leading-none">404</h1>
+        <p class="font-serif text-2xl md:text-3xl leading-snug">
+          This page seems to have <span class="italic">wandered off</span>
+        </p>
+        <p class="text-lg text-inkDim leading-relaxed max-w-md mx-auto">
+          The page you are looking for could not be found. It may have moved, or perhaps it never
+          existed.
+        </p>
+        <div class="pt-4 flex flex-wrap justify-center gap-4">
+          <a href="/" class="btn-primary">Back to home</a>
+          <a href="/projects/" class="btn-ghost">Explore projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
