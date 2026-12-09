@@ -15,6 +15,9 @@ dist-ssr
 # Vite cache
 .vite
 
+# Astro generated types / cache
+.astro
+
 # Environment variables
 .env
 

@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "description": "Custom surgical device manufacturing wildlife, marine, and veterinary instruments",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "repository": {
     "type": "git",
@@ -31,6 +31,7 @@
     "vite": "^8.0.10"
   },
   "dependencies": {
+    "astro": "^7.4.14",
     "canvas-confetti": "^1.9.4",
     "clsx": "^2.1.1",
     "d3-force": "^3.0.0",
