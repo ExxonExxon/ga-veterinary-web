@@ -1,0 +1,211 @@
+---
+// Contact page, ported from src/contact.html.
+//
+// The form markup is deliberately verbatim: src/scripts/main.js keys on
+// #contact-form, #full-name, #email, #message, #website (honeypot) and
+// #form-status, and Netlify Forms keys on data-netlify / netlify-honeypot /
+// form-name. Do not restyle, rename or reorder these fields.
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import Card from '../components/Card.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+import { contact, links } from '../data/site';
+import { contactJsonLd } from '../data/contactStructuredData';
+
+const title = 'Contact GA Medical Veterinary | Custom Surgical Devices';
+const description =
+  'Contact GA Medical Veterinary for custom surgical device and instrument inquiries. Reach us by email, phone, or the site contact form for any project.';
+const ogTitle = 'Contact GA Medical Veterinary | Custom Surgical Devices';
+const ogDescription =
+  'Contact GA Medical Veterinary for custom surgical device inquiries. Reach us via email, phone, or our contact form.';
+
+const socials = [
+  {
+    href: links.instagram,
+    icon: 'instagram',
+    label: 'GA Veterinary Instagram (opens in new tab)',
+  },
+  {
+    href: links.facebook,
+    icon: 'facebook',
+    label: 'GA Medical Facebook (opens in new tab)',
+  },
+  {
+    href: links.linkedin,
+    icon: 'linkedin',
+    label: 'GA Medical LinkedIn (opens in new tab)',
+  },
+] as const;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/contact/"
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  twitterTitle={ogTitle}
+  twitterDescription={ogDescription}
+  bodyClass="bg-paper on-dark-hero"
+>
+  <Fragment slot="jsonld">
+    {contactJsonLd.map((block) => <JsonLd data={block} />)}
+  </Fragment>
+
+  <Fragment slot="hero">
+    <Hero variant="page" title='Contact <span class="italic font-normal">me</span>' />
+  </Fragment>
+
+  <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+    <div class="lg:col-span-5 space-y-12 order-2 md:order-1 text-center md:text-left">
+      <div class="space-y-4">
+        <h2 class="micro-label">Direct inquiry</h2>
+        <a
+          href={`mailto:${contact.email}`}
+          class="font-serif text-2xl md:text-3xl font-medium tracking-tight break-all underline decoration-accent/30 underline-offset-4 hover:decoration-accent transition-all"
+          >{contact.email}</a
+        >
+      </div>
+      <div class="space-y-4">
+        <h2 class="micro-label">Phone</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <Card class="p-6 space-y-2">
+            <span class="micro-label block">{contact.phoneAu.label}</span>
+            <a
+              href={contact.phoneAu.href}
+              class="text-lg font-medium hover:text-accent transition-colors"
+              >{contact.phoneAu.display}</a
+            >
+          </Card>
+          <Card class="p-6 space-y-2">
+            <span class="micro-label block">{contact.phoneInternational.label}</span>
+            <a
+              href={contact.phoneInternational.href}
+              class="text-lg font-medium hover:text-accent transition-colors"
+              >{contact.phoneInternational.display}</a
+            >
+          </Card>
+        </div>
+      </div>
+      <div class="space-y-4">
+        <h2 class="micro-label">Mailing address</h2>
+        <Card class="p-6 space-y-1">
+          <p class="font-medium">{contact.postal.lines[0]}</p>
+          <p class="text-ink/90">{contact.postal.lines[1]}</p>
+          <p class="text-ink/90">{contact.postal.lines[2]}</p>
+          <p class="micro-label italic normal-case tracking-[0.06em] pt-2">{contact.postal.note}</p>
+        </Card>
+      </div>
+      <div class="space-y-4">
+        <h2 class="micro-label">Connect</h2>
+        <div class="flex gap-4 justify-center md:justify-start">
+          {
+            socials.map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                aria-label={social.label}
+                class="w-12 h-12 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+              >
+                <Icon name={social.icon} class="w-4 h-4" />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-7 order-1 md:order-2">
+      <Card class="p-6 md:p-12">
+        <div class="mb-10 space-y-4">
+          <h2 class="font-serif text-3xl md:text-4xl font-medium tracking-tight">Message me</h2>
+          <p class="text-[13px] text-inkFaint leading-relaxed">
+            (If you are a private individual, please add "private" in the Organisation box.)
+          </p>
+        </div>
+        <form
+          id="contact-form"
+          name="contact"
+          method="POST"
+          action="/contact.html"
+          data-netlify="true"
+          netlify-honeypot="website"
+          class="space-y-8"
+        >
+          <input type="hidden" name="form-name" value="contact" />
+          <input
+            type="text"
+            name="website"
+            id="website"
+            aria-hidden="true"
+            autocomplete="off"
+            tabindex="-1"
+            style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0;pointer-events:none"
+          />
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-2">
+              <label for="full-name" class="form-label">Full name</label>
+              <input
+                type="text"
+                id="full-name"
+                name="full-name"
+                required
+                class="form-input"
+                placeholder="John Doe"
+              />
+            </div>
+            <div class="space-y-2">
+              <label for="email" class="form-label">Email address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                class="form-input"
+                placeholder="name@example.com"
+              />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-2">
+              <label for="organisation" class="form-label">Organisation</label>
+              <input
+                type="text"
+                id="organisation"
+                name="organisation"
+                class="form-input"
+                placeholder="Veterinary clinic / zoo"
+              />
+            </div>
+            <div class="space-y-2">
+              <label for="location" class="form-label">Location</label>
+              <input
+                type="text"
+                id="location"
+                name="location"
+                class="form-input"
+                placeholder="City, country"
+              />
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label for="message" class="form-label">How can I help?</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              required
+              class="form-input resize-none"
+              placeholder="Describe the animal or surgical device requirements..."></textarea>
+          </div>
+          <div class="pt-2 space-y-4">
+            <button type="submit" class="btn-primary w-full md:w-auto">Send inquiry</button>
+            <div id="form-status" aria-live="polite"></div>
+          </div>
+        </form>
+      </Card>
+    </div>
+  </section>
+</BaseLayout>
