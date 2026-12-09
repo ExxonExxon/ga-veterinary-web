@@ -10,6 +10,8 @@ GA Medical Veterinary is the online presence for a specialist who designs and ma
 
 This site is for three audiences: wildlife veterinarians seeking instruments, potential sponsors and donors supporting the work, and a portfolio of past projects for the general public. It differs from a typical clinic site by leading with the **craft and the catalogue of engineering**, not appointment booking.
 
+Built with **Astro** (static output) and **Tailwind CSS v3**, with no framework runtime and no backend. The old Vite build lives on in `src/*.html` as the pre-migration reference and is no longer served or built.
+
 ## Prerequisites
 
 - **Runtime**: Node.js v18+ (v20 LTS recommended)
@@ -29,15 +31,15 @@ npm install
 npm run dev
 ```
 
-The dev server runs at `http://localhost:5173`.
+The dev server runs at `http://localhost:5173` (Astro 7 starts it in the background; `npx astro dev status` and `npx astro dev stop` control it).
 
 ## Features
 
 - **Multi-page site** Home, About, Projects, Contact, Privacy, and 404, sharing one design system.
 - **Responsive by default** tested across 6 viewports from 375px mobile to 1920px desktop.
-- **Organic Minimalist design** a dark, earthy palette (`#0D0F0D` base, `#A8D5A8` primary) defined once in Tailwind tokens.
-- **Project lightbox** click any project image to enlarge with keyboard + focus-trap support.
-- **Netlify Forms contact** spam-honeypot and accessible success/error states built in.
+- **Ivory & Ink design system** a warm clinical palette (`#FAF7F1` paper, `#8A2F52` accent) defined once in Tailwind tokens.
+- **Project lightbox** click any project image to enlarge, with keyboard support and focus return.
+- **Contact form** spam honeypot and accessible success/error states built in. The submission backend is not built yet: production runs on VentraIP, where Netlify Forms does not exist.
 - **Accessible (WCAG AA)** skip-link, visible focus rings, ARIA mobile menu, color-contrast-safe tokens.
 - **SEO & sharing** per-page meta, Open Graph / Twitter cards, structured data, sitemap, responsive hero images.
 
@@ -45,19 +47,20 @@ The dev server runs at `http://localhost:5173`.
 
 | Variable | Status | Description |
 |----------|--------|-------------|
-| `VITE_WEB3FORMS_KEY` | Legacy | Leftover from an earlier Web3Forms backend. **Ignored** the site uses Netlify Forms and needs no key. |
+| `VITE_WEB3FORMS_KEY` | Legacy | Leftover from an earlier Web3Forms backend. Not read by any code; safe to ignore. |
 
-No environment variables are required to build or run.
+No environment variables are required to build or run. The contact form's submission backend is still to be built; see `AGENTS.md`.
 
 ## Development
 
 ```bash
-npm run dev       # start dev server (localhost:5173)
+npm run dev       # Astro dev server (localhost:5173, runs in the background)
 npm run build     # production build → dist/
-npm run preview   # preview the production build locally
+npm run preview   # Astro preview of the production build
+npm run serve:dist  # foreground static server for dist/, used by the tests
 ```
 
-Add a page: copy `src/page-template.html`, register the file in `vite.config.js` (`rollupOptions.input`), and add nav links to every page. See `AGENTS.md` for the full conventions checklist.
+Add a page: create `src/pages/<name>.astro`, render it through `BaseLayout.astro` with its title, description and `canonicalPath`, and add it to the nav and footer data in `src/data/site.ts`. Routes are clean URLs (`/about/`), not `.html`. See `AGENTS.md` for the full conventions checklist.
 
 ## Tests
 
@@ -82,7 +85,8 @@ See [Commits](https://github.com/ExxonExxon/ga-veterinary-web/commits/main) and 
 
 ## Links
 
-- Live site: https://gamedical.com.au
+- Production today (old WordPress site): https://gamedical.com.au
+- This build's preview: https://ga-veterinary.netlify.app
 - Repository: https://github.com/ExxonExxon/ga-veterinary-web
 - Issue tracker: https://github.com/ExxonExxon/ga-veterinary-web/issues
 
