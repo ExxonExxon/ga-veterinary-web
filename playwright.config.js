@@ -38,10 +38,14 @@ module.exports = defineConfig({
       use: { viewport: { width: 1920, height: 1080 } },
     },
   ],
+  // Tests run against the build output, not the dev server. Astro 7's dev and
+  // preview commands background themselves, so Playwright would see the process
+  // exit immediately; scripts/serve-dist.mjs stays in the foreground and also
+  // means the suite exercises what actually ships.
   webServer: {
-    command: 'npm run dev',
+    command: 'npm run build && node scripts/serve-dist.mjs',
     url: 'http://localhost:5173',
     reuseExistingServer: !process.env.CI,
-    timeout: 120000,
+    timeout: 180000,
   },
 });
