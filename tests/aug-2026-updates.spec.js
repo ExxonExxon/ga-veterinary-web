@@ -7,12 +7,12 @@ test.describe('August 2026 updates', () => {
   test('home page: nav, donate links, text, komatsu sponsor', async ({ page }) => {
     await page.goto('/');
     // Home button in desktop nav (hidden on mobile, still present)
-    const desktopHome = page.locator('ul.hidden.md\\:flex a[href="index.html"]');
+    const desktopHome = page.locator('ul.hidden.md\\:flex a[href="/"]');
     await expect(desktopHome).toBeAttached();
     // Home button in mobile menu (present in DOM, hidden on desktop)
-    const mobileHome = page.locator('#mobile-menu a[href="index.html"]');
+    const mobileHome = page.locator('#mobile-menu a[href="/"]');
     await expect(mobileHome).toBeAttached();
-    await expect(mobileHome).toHaveAttribute('href', 'index.html');
+    await expect(mobileHome).toHaveAttribute('href', '/');
     // Donate buttons use new hosted button id (footer link visible on all viewports)
     const donateLinks = page.locator(`footer a[href="${DONATE_URL}"]`);
     await expect(donateLinks.first()).toBeVisible();
@@ -43,7 +43,7 @@ test.describe('August 2026 updates', () => {
   });
 
   test('about page: University Lecturer item', async ({ page }) => {
-    await page.goto('/about.html');
+    await page.goto('/about/');
     await expect(page.locator('body')).toContainText('University Lecturer & Design Workshops');
     // ordering: Industrial Designer before it
     const text = await page.locator('main').innerText();
@@ -55,7 +55,7 @@ test.describe('August 2026 updates', () => {
   });
 
   test('projects page: text, merged block, lightbox', async ({ page }) => {
-    await page.goto('/projects.html');
+    await page.goto('/projects/');
     await expect(page.locator('body')).toContainText('Surgical instruments, orthopaedic devices, consumables and apparatus for wildlife, marine mammals, reptiles, fish, and birds.');
     // "You can help too" flows in one block (no border-t divider before it)
     const youCanHelp = await page.getByText(/You can help too\./i).first().innerText();
@@ -74,20 +74,21 @@ test.describe('August 2026 updates', () => {
   });
 
   test('contact page: donate + facebook updated', async ({ page }) => {
-    await page.goto('/contact.html');
+    await page.goto('/contact/');
     await expect(page.locator(`footer a[href="${DONATE_URL}"]`).first()).toBeVisible();
     await expect(page.locator('footer a[href="https://www.facebook.com/gamedicalveterinary/"]').first()).toBeVisible();
     await expect(page.locator('body')).not.toContainText('GAMEDICAL.au');
   });
 
   test('all pages: no stale paypal token or old facebook URL', async ({ page }) => {
-    for (const path of ['/', '/about.html', '/projects.html', '/contact.html', '/privacy.html', '/404.html']) {
+    for (const path of ['/', '/about/', '/projects/', '/contact/', '/privacy/', '/404.html']) {
       await page.goto(path);
       const body = await page.locator('body').innerHTML();
       expect(body, path).not.toContain('donate?token=P4owcT4gmUJFg');
       expect(body, path).not.toContain('GAMEDICAL.au');
       // Home link present in both menus (desktop + mobile)
-      await expect(page.locator('a[href="index.html"]')).toHaveCount(2);
+      await expect(page.locator('ul.hidden.md\\:flex a[href="/"]')).toHaveCount(1);
+      await expect(page.locator('#mobile-menu a[href="/"]')).toHaveCount(1);
     }
   });
 });

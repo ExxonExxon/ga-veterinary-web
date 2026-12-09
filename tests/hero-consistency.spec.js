@@ -9,10 +9,10 @@ const { test, expect } = require('@playwright/test');
 //    padding to pt-32 so its taller content doesn't over-zoom the koala crop)
 const PAGES = [
   { name: 'Home', path: '/' },
-  { name: 'About', path: '/about.html' },
-  { name: 'Projects', path: '/projects.html' },
-  { name: 'Contact', path: '/contact.html' },
-  { name: 'Privacy', path: '/privacy.html' },
+  { name: 'About', path: '/about/' },
+  { name: 'Projects', path: '/projects/' },
+  { name: 'Contact', path: '/contact/' },
+  { name: 'Privacy', path: '/privacy/' },
 ];
 
 const STANDARD_IMAGE_CLASSES = [
