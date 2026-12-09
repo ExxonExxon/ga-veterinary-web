@@ -1,0 +1,12 @@
+---
+// The .card surface (bg-surface, hairline border, rounded-2xl, card shadow).
+
+interface Props {
+  class?: string;
+  tag?: string;
+}
+
+const { class: className = '', tag: Tag = 'div' } = Astro.props;
+---
+
+<Tag class:list={['card', className]}><slot /></Tag>

@@ -1,0 +1,288 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
+
+import kookaburra from '../assets/images/general/kookaburra.webp';
+import turtle from '../assets/images/general/turtle.webp';
+import koalaDental from '../assets/images/general/koala-dental.webp';
+import sunBear from '../assets/images/projects/sun-bear.webp';
+
+import sponsorCreativeVictoria from '../assets/images/sponsors/creative-victoria.jpg';
+import sponsorGravurem from '../assets/images/sponsors/gravurem.png';
+import sponsorBankAustralia from '../assets/images/sponsors/bank-australia.png';
+import sponsorKomatsuSeiki from '../assets/images/sponsors/komatsu-seiki.png';
+
+import { beholdId, links, site, sponsors } from '../data/site';
+import { services } from '../data/services';
+import { homeJsonLd } from '../data/structuredData';
+
+const sponsorImages: Record<string, string> = {
+  'creative-victoria.jpg': sponsorCreativeVictoria.src,
+  'gravurem.png': sponsorGravurem.src,
+  'bank-australia.png': sponsorBankAustralia.src,
+  'komatsu-seiki.png': sponsorKomatsuSeiki.src,
+};
+
+const title = 'GA Medical Veterinary | Custom Surgical Devices for Wildlife';
+const description =
+  'GA Medical Veterinary designs and builds custom surgical instruments for wildlife, marine mammals, fish, and birds. Made to measure for every animal.';
+const ogDescription =
+  'I design and build custom surgical devices and instruments for wildlife, marine mammals, fish, and birds.';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath="/"
+  ogTitle={title}
+  ogDescription={ogDescription}
+  twitterTitle={title}
+  twitterDescription={ogDescription}
+  keywords="custom veterinary instruments, wildlife surgical devices, veterinary medical devices Australia, animal surgery tools, custom implants for wildlife, veterinary engineering"
+  bodyClass="bg-paper on-dark-hero"
+>
+  <Fragment slot="jsonld">
+    {homeJsonLd.map((block) => <JsonLd data={block} />)}
+  </Fragment>
+
+  <Fragment slot="hero">
+    <Hero
+      variant="home"
+      title='Precision engineering <span class="italic font-normal">for all life.</span>'
+      lede="I design and build custom surgical devices for wildlife, marine mammals, fish, and birds. Nothing off the shelf, everything made for the animal in front of me."
+    >
+      <div class="mt-10 flex flex-wrap items-center justify-center md:justify-start gap-4">
+        <Button href="/projects/" label="See my work" />
+        <Button variant="paper" href="#services" label="How I can help" />
+      </div>
+    </Hero>
+  </Fragment>
+
+  <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+    <div class="lg:col-span-6 space-y-10 lg:pt-4">
+      <div class="space-y-6">
+        <h2 class="font-serif text-4xl md:text-5xl font-medium tracking-tight leading-[1.12]">
+          Helping <span class="italic font-normal">save</span> wildlife
+        </h2>
+        <p class="text-lg md:text-xl text-inkDim leading-relaxed">
+          GA Medical Veterinary helps wildlife, Australian marsupials, fish, marine mammals, reptiles
+          and avian patients get the care they need.
+        </p>
+      </div>
+      <div class="space-y-6 text-inkDim leading-relaxed">
+        <p>
+          This is a labour of love. I help when and where I can, doing what most medical device
+          companies find cost prohibitive, or simply not profitable.
+        </p>
+        <p>
+          I work with zoos and wildlife organisations worldwide, developing instruments that actually
+          fit the animal they're made for. I've made needles for whales and pins for birds, and the
+          aim is always less pain and quicker recovery.
+        </p>
+      </div>
+      <div class="pt-8 border-t border-line space-y-6">
+        <h3 class="font-serif text-2xl md:text-3xl font-medium tracking-tight">
+          Got an animal I can help with?
+        </h3>
+        <Button
+          variant="ghost"
+          href="/contact/"
+          label="Let me know"
+          arrow
+          ariaLabel="Let me know contact me about an animal that needs help"
+        />
+      </div>
+    </div>
+    <div class="lg:col-span-6 space-y-6">
+      <figure class="card-media">
+        <img
+          src={kookaburra.src}
+          alt="Kookaburra"
+          class="media-img w-full h-full object-cover"
+          width="1200"
+          height="756"
+          loading="lazy"
+        />
+      </figure>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <figure class="card-media">
+          <img
+            src={turtle.src}
+            alt="Sea Turtle"
+            class="media-img w-full h-full object-cover"
+            width="1200"
+            height="756"
+            loading="lazy"
+          />
+        </figure>
+        <figure class="card-media">
+          <img
+            src={koalaDental.src}
+            alt="Koala Healthcare"
+            class="media-img w-full h-full object-cover"
+            width="1200"
+            height="757"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="mt-36 md:mt-56 space-y-12 md:space-y-16">
+    <SectionHead
+      title='How I <span class="italic font-normal">can help</span>'
+      lede="Most wildlife surgery starts with an instrument built for a human. I make the one the animal actually needs."
+    />
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {services.map((service) => <ServiceCard service={service} />)}
+    </div>
+    <div>
+      <Button
+        variant="ghost"
+        href="/contact/"
+        label="Let me know"
+        arrow
+        ariaLabel="Let me know about the animal you need help with"
+      />
+    </div>
+  </section>
+
+  <section id="news" class="mt-36 md:mt-56">
+    <SectionHead
+      title="A case study"
+      lede="The story of a world-first implant that gave a rescued sun bear her life back."
+    />
+    <div class="mt-12 md:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <div class="lg:col-span-6 order-2 lg:order-1">
+        <figure class="card-media shadow-card">
+          <img
+            src={sunBear.src}
+            alt="Hitam the Sun Bear during Operation Sun Bear Borneo"
+            class="media-img w-full h-full object-cover"
+            width="540"
+            height="304"
+            loading="lazy"
+          />
+        </figure>
+      </div>
+      <div class="lg:col-span-6 order-1 lg:order-2">
+        <h3 class="font-serif text-3xl md:text-4xl font-medium tracking-tight leading-tight">
+          Hitam: Operation Sun Bear
+        </h3>
+        <div class="mt-6 space-y-5 text-inkDim leading-relaxed">
+          <p>
+            The <span class="font-semibold italic">Operation Sun Bear Borneo</span> project tells the
+            story of a sun bear taken from the forest as a cub and sold as a caged “pet”.
+          </p>
+          <p>
+            Fed an incorrect diet, Hitam lived in constant pain through almost all of her six years. A
+            custom pelvic implant I developed finally relieved it.
+          </p>
+        </div>
+        <div class="mt-8">
+          <Button
+            variant="ghost"
+            href={links.sunBearCaseStudy}
+            label="Read the full story"
+            arrow
+            external
+            ariaLabel="Read the full Operation Sun Bear Borneo story (opens in new tab)"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="donate" class="mt-36 md:mt-56">
+    <div class="bg-surfaceAlt border border-line rounded-2xl p-10 md:p-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <h2 class="font-serif text-4xl md:text-5xl font-medium tracking-tight leading-[1.12]">
+            You can help too <span class="italic font-normal">by sponsoring me</span>
+          </h2>
+        </div>
+        <div class="lg:col-span-7 space-y-8">
+          <p class="text-lg md:text-xl text-inkDim leading-relaxed">
+            Most of what I do is self-funded, so donations go straight into building the next device
+            for an animal that needs it.
+          </p>
+          <a
+            href={links.donate}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Sponsor GA Medical Veterinary via PayPal (opens in new tab)"
+            class="btn-primary">Sponsor My Work</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="instagram" class="mt-36 md:mt-56">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-10">
+      <SectionHead title='Latest from <span class="italic font-normal">Instagram</span>' />
+      <a href={links.instagram} target="_blank" class="btn-ghost group shrink-0">
+        <Icon name="instagram" class="w-4 h-4" />
+        <span>Follow @ga_veterinary</span>
+        <Icon
+          name="arrow"
+          class="w-4 h-4 hidden md:block transform group-hover:translate-x-0.5 transition-transform"
+        />
+      </a>
+    </div>
+    <div class="mt-12">
+      <div data-behold-id={beholdId}></div>
+      <script is:inline>
+        (function() {
+        if(window.__bhldScript)return;window.__bhldScript=true;
+        const d=document,s=d.createElement("script");s.type="module";
+        s.src="https://w.behold.so/widget.js";setTimeout(()=>{d.head.append(s);},0);
+        })();
+      </script>
+    </div>
+  </section>
+
+  <section id="sponsors" class="mt-36 md:mt-56">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-20 items-center">
+      <div class="lg:col-span-5 space-y-6">
+        <h2 class="font-serif text-4xl md:text-5xl font-medium tracking-tight leading-[1.12]">
+          A big thank you to my <span class="italic font-normal">sponsors</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-7">
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          {
+            sponsors.map((sponsor) => (
+              <a
+                href={sponsor.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${sponsor.label} (opens in new tab)`}
+                title={sponsor.label}
+                class="card flex items-center justify-center p-6 hover:-translate-y-1 hover:border-ink/20 hover:shadow-cardHover transition-all duration-300"
+              >
+                <img
+                  src={sponsorImages[sponsor.img]}
+                  alt={sponsor.alt}
+                  class:list={[
+                    'max-h-12 w-auto object-contain',
+                    'invert' in sponsor && sponsor.invert ? 'logo-invert' : undefined,
+                  ]}
+                  loading="lazy"
+                  width={sponsor.width}
+                  height={sponsor.height}
+                />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,6 +1,8 @@
-import '../styles/style.css';
+// Behaviour for the whole site: mobile menu, contact form, active nav,
+// copyright year, header scroll state and the project lightbox.
+// The stylesheet is imported by src/layouts/BaseLayout.astro, not here.
 
-document.addEventListener('DOMContentLoaded', () => {
+const init = () => {
     const mobileMenuOpen = document.getElementById('mobile-menu-open');
     const mobileMenuClose = document.getElementById('mobile-menu-close');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -143,22 +145,27 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Clean URLs: '/', '/about/', '/projects/' … Normalise a path (and tolerate
+    // a stray index.html or .html for old bookmarks) so '/' marks Home and
+    // '/about/' marks About. No .html suffixes anywhere in the markup.
+    const normalizePath = (value) => {
+        const path = value.replace(/[?#].*$/, '');
+        const withoutIndex = path.replace(/index\.html$/, '').replace(/\.html$/, '/');
+        const rooted = withoutIndex.startsWith('/') ? withoutIndex : `/${withoutIndex}`;
+        return rooted.replace(/\/+$/, '') || '/';
+    };
+
     const setActiveNav = () => {
-        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+        const currentPath = normalizePath(window.location.pathname);
         const navLinks = document.querySelectorAll('.desktop-nav-link, .mobile-nav-link');
         navLinks.forEach(link => {
-            const href = link.getAttribute('href');
-            if (href === currentPage) {
+            const href = link.getAttribute('href') || '';
+            if (!href || href.startsWith('http') || href.startsWith('#')) return;
+            if (normalizePath(href) === currentPath) {
                 link.classList.add('active-nav');
                 link.setAttribute('aria-current', 'page');
             }
         });
-        if (currentPage === 'index.html' || currentPage === '' || currentPage === '/') {
-            const homeLink = document.querySelector('.nav-logo')?.closest('a');
-            if (homeLink) {
-                homeLink.classList.add('active-nav');
-            }
-        }
     };
     setActiveNav();
 
@@ -259,4 +266,12 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-});
+};
+
+// Astro loads this as a deferred module, so DOMContentLoaded may already have
+// fired; run immediately in that case instead of never running.
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}

@@ -1,0 +1,121 @@
+---
+// Fixed header, desktop nav, mobile toggle and the mobile menu dialog.
+// The dialog renders with `inert` and `translate-x-full` in the initial markup
+// exactly as the hand-written pages did; src/scripts/main.js only toggles them.
+
+import logo from '../assets/images/logo.png';
+import { links, site } from '../data/site';
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Contact', href: '/contact/' },
+];
+---
+
+<header id="main-header" class="fixed top-0 left-0 right-0 z-50">
+  <nav
+    class="relative max-w-6xl mx-auto px-6 md:px-10 flex justify-between items-center"
+    id="nav-container"
+    aria-label="Main Navigation"
+  >
+    <!-- Logo -->
+    <a
+      href="/"
+      class="flex items-center gap-3 group cursor-pointer text-[color:var(--nav-c)]"
+      aria-label={`${site.name} Home`}
+    >
+      <img
+        src={logo.src}
+        alt={`${site.name} logo`}
+        class="nav-logo h-12 w-auto transition-all duration-300 ease-in-out group-hover:scale-105"
+        width="85"
+        height="90"
+        loading="lazy"
+      />
+      <span class="flex flex-col justify-center">
+        <span class="text-[13px] font-bold tracking-tight uppercase leading-none">GA Medical</span>
+        <span
+          class="text-[10px] uppercase tracking-[0.22em] font-semibold leading-none mt-1 opacity-70"
+          >Veterinary</span
+        >
+      </span>
+    </a>
+    <!-- Desktop Links -->
+    <ul class="hidden md:flex items-center gap-10">
+      {
+        navLinks.map((link) => (
+          <li>
+            <a href={link.href} class="desktop-nav-link nav-link">
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href={links.donate}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-donate">Donate</a
+        >
+      </li>
+    </ul>
+    <!-- Mobile Menu Toggle -->
+    <div class="md:hidden">
+      <button
+        id="mobile-menu-open"
+        aria-label="Open Menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="p-3 rounded-full"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 8h16M4 16h16"
+          ></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Menu Overlay -->
+<div
+  id="mobile-menu"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  inert
+  aria-label="Mobile Menu"
+  class="fixed inset-0 z-[100] bg-paper translate-x-full transition-transform duration-300 ease-in-out"
+>
+  <div class="flex flex-col h-full p-8">
+    <div class="flex justify-end">
+      <button id="mobile-menu-close" aria-label="Close Menu" class="p-3.5 rounded-full">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M6 18L18 6M6 6l12 12"
+          ></path>
+        </svg>
+      </button>
+    </div>
+    <nav class="flex-grow flex flex-col justify-center items-center gap-4" aria-label="Mobile Navigation Menu">
+      {
+        navLinks.map((link) => (
+          <a href={link.href} class="mobile-nav-link py-3 px-2">
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href={links.donate}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mobile-nav-link py-3 px-2 font-bold text-accent">Donate</a
+      >
+    </nav>
+    <div class="pt-16 text-center">
+      <p class="micro-label">{site.name}</p>
+    </div>
+  </div>
+</div>

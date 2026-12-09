@@ -1,0 +1,45 @@
+---
+// A pill button/link. Mirrors the three .btn-* classes in style.css.
+// Arrow links add `group` so the arrow can slide on hover, exactly as the
+// hand-written HTML did.
+
+import Icon from './Icon.astro';
+
+interface Props {
+  variant?: 'primary' | 'ghost' | 'paper';
+  href: string;
+  /** Label as HTML, e.g. one word wrapped in <em>. */
+  label?: string;
+  ariaLabel?: string;
+  arrow?: boolean;
+  arrowClass?: string;
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  variant = 'primary',
+  href,
+  label,
+  ariaLabel,
+  arrow = false,
+  arrowClass = 'transform group-hover:translate-x-0.5 transition-transform',
+  external = false,
+  class: className = '',
+} = Astro.props;
+
+const hasIcon = Astro.slots.has('icon');
+const isGroup = arrow || hasIcon;
+---
+
+<a
+  href={href}
+  class:list={[`btn-${variant}`, isGroup && 'group', className]}
+  aria-label={ariaLabel}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+>
+  <slot name="icon" />
+  {label && <span set:html={label} />}
+  {arrow && <Icon name="arrow" class={`w-4 h-4 ${arrowClass}`} />}
+</a>

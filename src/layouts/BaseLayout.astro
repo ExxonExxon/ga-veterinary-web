@@ -1,0 +1,128 @@
+---
+// The document shell: head, skip link, header, hero slot, main, footer.
+//
+// The head reproduces the committed src/*.html head field for field. Pages pass
+// their own title/description/canonical/OG values and can drop extra JSON-LD
+// into the `jsonld` slot; the shared CSP, font loading pattern, preconnects,
+// favicon and theme colour come from src/data/site.ts.
+
+import '../styles/style.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import logo from '../assets/images/logo.png';
+import { csp, fontHref as defaultFontHref, mainClasses, site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path with a trailing slash: '/', '/about/', … */
+  canonicalPath: string;
+  ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogTitle?: string;
+  ogDescription?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
+  ogType?: string;
+  bodyClass?: string;
+  robots?: string;
+  keywords?: string;
+  mainClass?: string;
+  fontHref?: string;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  ogImage = `${site.url}/koala-header.jpg`,
+  ogImageWidth = 1536,
+  ogImageHeight = 468,
+  ogTitle = title,
+  ogDescription = description,
+  twitterTitle = ogTitle,
+  twitterDescription = ogDescription,
+  ogType = 'website',
+  bodyClass = 'bg-paper',
+  robots = 'index, follow',
+  keywords,
+  mainClass = mainClasses,
+  fontHref = defaultFontHref,
+} = Astro.props;
+
+const canonical = new URL(canonicalPath, site.urlWithSlash).href;
+---
+
+<!doctype html>
+<html lang={site.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF7F1" />
+    <meta http-equiv="Content-Security-Policy" content={csp} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={robots} />
+    {keywords && <meta name="keywords" content={keywords} />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content={site.locale} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={twitterTitle} />
+    <meta name="twitter:description" content={twitterDescription} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={site.lang} href={canonical} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://w.behold.so" />
+
+    <link
+      href={fontHref}
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link href={fontHref} rel="stylesheet" />
+    </noscript>
+    <link rel="icon" type="image/png" href={logo.src} />
+
+    <!-- Structured Data -->
+    <slot name="jsonld" />
+  </head>
+
+  <body class={bodyClass}>
+    <!-- Skip to Content Link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <SiteHeader />
+
+    <slot name="hero" />
+
+    <main id="main-content" tabindex="-1" class={mainClass}>
+      <slot />
+    </main>
+
+    <SiteFooter />
+
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>

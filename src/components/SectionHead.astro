@@ -1,0 +1,17 @@
+---
+// .section-head wraps an h2 and an optional lede. The heading is passed as
+// HTML so headings can keep their italic <span> emphasis.
+
+interface Props {
+  title: string;
+  lede?: string;
+  class?: string;
+}
+
+const { title, lede, class: className = '' } = Astro.props;
+---
+
+<div class:list={['section-head', className]}>
+  <h2 class="font-serif text-4xl md:text-5xl font-medium tracking-tight leading-[1.12]" set:html={title} />
+  {lede && <p class="text-lg md:text-xl text-inkDim leading-relaxed" set:html={lede} />}
+</div>

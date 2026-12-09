@@ -1,0 +1,132 @@
+---
+// Shared site footer. Same four columns and bottom bar as the hand-written
+// pages, with internal links on clean URLs.
+
+import Icon from './Icon.astro';
+import logo from '../assets/images/logo.png';
+import { contact, links, site } from '../data/site';
+---
+
+<footer class="bg-surfaceAlt border-t border-line" aria-label="Site Footer">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 py-16 md:py-20">
+    <div
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 items-start gap-y-8 md:gap-y-10 lg:gap-y-12 gap-x-6 md:gap-x-8 pb-14 border-b border-line"
+    >
+      <!-- Brand -->
+      <div class="lg:col-span-4 space-y-5">
+        <a href="/" aria-label={`${site.name} Home`} class="flex items-center gap-3 group cursor-pointer">
+          <img
+            src={logo.src}
+            alt={`${site.name} logo`}
+            class="h-12 w-auto transition-transform duration-300 ease-in-out group-hover:scale-105"
+            loading="lazy"
+            width="85"
+            height="90"
+          />
+          <span class="flex flex-col justify-center">
+            <span class="text-[13px] font-bold tracking-tight uppercase leading-none">GA Medical</span>
+            <span class="text-[10px] uppercase tracking-[0.22em] font-semibold leading-none mt-1 opacity-70"
+              >Veterinary</span
+            >
+          </span>
+        </a>
+        <p class="text-[15px] text-inkDim leading-relaxed max-w-xs">
+          Precision engineering for all life. Custom surgical solutions for the world's wildlife.
+        </p>
+        <p class="micro-label pt-1">
+          Made by <a
+            href={links.designer}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-ink hover:text-accent transition-colors underline underline-offset-2 decoration-ink/30 hover:decoration-accent"
+            >Tomas Gorjux</a
+          >
+        </p>
+      </div>
+      <!-- Explore -->
+      <div class="lg:col-span-3 space-y-5">
+        <h4 class="micro-label">Explore</h4>
+        <ul class="space-y-3">
+          <li><a href="/about/" class="footer-link">About</a></li>
+          <li><a href="/projects/" class="footer-link">Projects</a></li>
+          <li><a href="/contact/" class="footer-link">Contact</a></li>
+          <li class="pt-1">
+            <a
+              href={links.donate}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Donate to GA Medical Veterinary (opens in new tab)"
+              class="group inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-accent transition-colors hover:text-accentDeep"
+            >
+              <span>Donate</span>
+              <Icon name="arrow" class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!-- Contact -->
+      <div class="lg:col-span-3 space-y-5">
+        <h4 class="micro-label">Contact</h4>
+        <ul class="space-y-3 text-[15px]">
+          <li>
+            <a href={`mailto:${contact.email}`} class="footer-link break-all">{contact.email}</a>
+          </li>
+          <li class="space-y-1">
+            <span class="micro-label block">{contact.phoneAu.label}</span>
+            <a href={contact.phoneAu.href} class="footer-link">{contact.phoneAu.display}</a>
+          </li>
+          <li class="space-y-1">
+            <span class="micro-label block">{contact.phoneInternational.label}</span>
+            <a href={contact.phoneInternational.href} class="footer-link"
+              >{contact.phoneInternational.display}</a
+            >
+          </li>
+        </ul>
+      </div>
+      <!-- Connect -->
+      <div class="lg:col-span-2 space-y-5">
+        <h4 class="micro-label">Connect</h4>
+        <div class="flex items-center gap-3">
+          <a
+            href={links.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GA Medical Veterinary Instagram (opens in new tab)"
+            class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+            ><Icon name="instagram" class="w-4 h-4" /></a
+          >
+          <a
+            href={links.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GA Medical Facebook (opens in new tab)"
+            class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+            ><Icon name="facebook" class="w-4 h-4" /></a
+          >
+          <a
+            href={links.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GA Medical LinkedIn (opens in new tab)"
+            class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+            ><Icon name="linkedin" class="w-4 h-4" /></a
+          >
+        </div>
+      </div>
+    </div>
+    <div
+      class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[12px] uppercase tracking-[0.12em] font-medium text-inkFaint"
+    >
+      <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+        <span
+          >© <span id="copyright-year">{site.copyrightStartYear}</span>{' '}<span
+            class="text-ink font-semibold">{site.name}</span
+          >. All rights reserved.</span
+        >
+        <span aria-hidden="true" class="text-ink/35">·</span>
+        <span>ABN <span class="text-ink font-semibold">{site.abn}</span></span>
+      </p>
+      <a href="/privacy/" class="hover:text-accent transition-colors">Privacy Policy</a>
+    </div>
+  </div>
+</footer>

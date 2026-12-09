@@ -1,0 +1,99 @@
+---
+// The shared photographic hero.
+//
+// Two variants, same skeleton:
+//   home — taller content offset (pt-32 on mobile so the koala crop is not
+//          over-zoomed), xl heading size, hover zoom on the image, CTA row.
+//   page — pt-56 on mobile, smaller h1, no hover zoom.
+//
+// The image is imported only for its URL: the srcset widths, sizes and
+// intrinsic 6144x1872 dimensions must stay exactly as the Vite build served
+// them, so this deliberately does NOT go through astro:assets resizing.
+
+import heroFull from '../assets/images/hero/koala-header.jpg';
+import hero600 from '../assets/images/hero/koala-header-600.jpg';
+import hero1200 from '../assets/images/hero/koala-header-1200.jpg';
+import hero2400 from '../assets/images/hero/koala-header-2400.jpg';
+
+interface Props {
+  variant?: 'home' | 'page';
+  /** h1 content as HTML, so the italic emphasis span survives. */
+  title: string;
+  /** Optional lede paragraph as HTML. */
+  lede?: string;
+  alt?: string;
+}
+
+const {
+  variant = 'page',
+  title,
+  lede,
+  alt = 'Koala resting in a eucalyptus tree',
+} = Astro.props;
+
+const isHome = variant === 'home';
+
+const imgClass = [
+  'w-full h-full object-cover object-[92%_top] md:object-[82%_top]',
+  'transition-all duration-700 ease-out',
+  isHome && 'scale-100 hover:scale-[1.02]',
+]
+  .filter(Boolean)
+  .join(' ');
+
+const h1Class = [
+  'font-serif font-medium text-5xl md:text-6xl',
+  isHome && 'xl:text-7xl',
+  'tracking-tight text-paper',
+  isHome ? 'leading-[1.04]' : 'leading-[1.05]',
+]
+  .filter(Boolean)
+  .join(' ');
+
+const srcset = `${hero600.src} 600w, ${hero1200.src} 1200w, ${hero2400.src} 2400w`;
+---
+
+<header class="relative min-h-[45vh] md:min-h-[62vh] flex items-center overflow-hidden">
+  <div class="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
+    <img
+      src={heroFull.src}
+      srcset={srcset}
+      sizes="100vw"
+      fetchpriority="high"
+      id="hero-bg"
+      alt={alt}
+      class={imgClass}
+      width="6144"
+      height="1872"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30"></div>
+  </div>
+  <div
+    class:list={[
+      'relative z-10 w-full max-w-6xl mx-auto px-6 md:px-10',
+      isHome ? 'pt-32 md:pt-64 pb-10 md:pb-20' : 'pt-56 md:pt-64 pb-14 md:pb-20',
+    ]}
+  >
+    {
+      isHome ? (
+        <div class="max-w-3xl text-center md:text-left">
+          <h1 class={h1Class} set:html={title} />
+          {lede && (
+            <p
+              class="mt-6 text-lg md:text-xl text-paper/85 leading-relaxed max-w-xl"
+              set:html={lede}
+            />
+          )}
+          <slot />
+        </div>
+      ) : (
+        <div class="max-w-3xl space-y-6 text-center md:text-left">
+          <h1 class={h1Class} set:html={title} />
+          {lede && <p class="text-lg md:text-xl text-paper/85" set:html={lede} />}
+          <slot />
+        </div>
+      )
+    }
+  </div>
+</header>
