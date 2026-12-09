@@ -79,34 +79,6 @@ export const sponsors = [
   },
 ] as const;
 
-// Press coverage, in page order from about.html #news.
-export const press = [
-  {
-    href: 'https://www.australiangeographic.com.au/topics/wildlife/2021/12/wombat-dental-gags-and-monster-whale-needles-meet-the-designer-developing-life-saving-tools-for-our-wildlife/',
-    publisher: 'Australian Geographic',
-  },
-  {
-    href: 'https://www.vetpracticemag.com.au/girius-antanaitis-likes-tooling-around/',
-    publisher: 'Vet Practice Magazine',
-  },
-  {
-    href: 'https://orangutanfoundation.org.au/operation-sun-bear-borneo/',
-    publisher: 'Orangutan Foundation',
-  },
-  {
-    href: 'https://www.lrt.lt/naujienos/laisvalaikis/13/1109158/lokiukes-gyvybe-isgelbejes-girius-antanaitis-kaunieciams-papasakos-apie-tai-kaip-gydo-banginius-ir-vombatus',
-    publisher: 'LRT',
-  },
-  {
-    href: 'https://www.vda.lt/lt/dizaino-inovaciju-centras/naujienos/naujienos/po-itin-sekmingos-diagnoze-dizaino-veterinarija-premjeros-paskaitos-pakartojimas-kaune',
-    publisher: 'Vilnius Academy of Arts (VDA)',
-  },
-  {
-    href: 'https://www.15min.lt/gyvenimas/naujiena/pokalbiai/australijos-lietuvio-israsti-medicininiai-instrumentai-gelbsti-gyvunus-sukure-ir-adata-banginiui-1040-1108520#_',
-    publisher: '15min',
-  },
-] as const;
-
 // Google Fonts query used by every page except privacy.html (see the port
 // inventory §0.5). Kept here so a page can override it when it is ported.
 export const fontHref =
