@@ -19,7 +19,7 @@ import news4 from '../assets/images/news4.webp';
 import news5 from '../assets/images/news5.webp';
 import news6 from '../assets/images/news6.webp';
 
-import { links } from '../data/site';
+import { links, site } from '../data/site';
 import { aboutFacts } from '../data/aboutFacts';
 import { whatIDo } from '../data/whatIDo';
 import { pressItems } from '../data/press';
@@ -42,8 +42,10 @@ const ogDescription =
 const twitterDescription =
   'Learn about Girius Antanaitis and GA Medical Veterinary. Discover how industrial design expertise is applied to create custom surgical instruments for wildlife.';
 
-// about.html points og:image / twitter:image at the portrait source path.
-const ogImage = 'https://gamedical.com.au/src/assets/images/girius-portrait.jpg';
+// og:image must be a URL that exists in the build. The source path
+// (/src/assets/...) is not served, so resolve the imported asset — Astro emits
+// it under /_astro/ with a content hash.
+const ogImage = new URL(giriusPortrait.src, site.url).href;
 ---
 
 <BaseLayout
@@ -75,7 +77,7 @@ const ogImage = 'https://gamedical.com.au/src/assets/images/girius-portrait.jpg'
           GA Medical Veterinary <span class="italic font-normal">&amp; me</span>
         </h2>
       </div>
-      <div class="space-y-6 text-ink/90 leading-relaxed max-w-3xl">
+      <div class="space-y-10 text-ink/90 leading-relaxed max-w-3xl">
         <p>
           GA Medical Veterinary is my self-run micro business that develops custom veterinary
           instruments. I specialise in medical devices for wildlife, marine mammals, fish and avian
@@ -107,46 +109,48 @@ const ogImage = 'https://gamedical.com.au/src/assets/images/girius-portrait.jpg'
     </div>
 
     <div class="lg:col-span-3 max-w-sm lg:ml-auto">
-      <div class="space-y-8">
-        <figure class="card-media shadow-card">
+      <div>
+        <figure class="overflow-hidden rounded-xl bg-surfaceAlt">
           <img
             src={giriusPortrait.src}
             alt="Girius Antanaitis"
-            class="media-img w-full h-full object-cover"
+            class="w-full aspect-[3/4] object-cover object-top"
             width="495"
             height="698"
             loading="lazy"
           />
         </figure>
-        <div class="space-y-6">
-          <div class="space-y-3">
-            <p class="font-serif text-2xl font-medium tracking-tight">Girius Antanaitis</p>
-            <div class="h-px w-12 bg-line"></div>
+        <div class="pt-6 space-y-6">
+          <div>
+            <p class="font-serif text-2xl font-medium tracking-tight leading-tight">Girius Antanaitis</p>
+            <p class="mt-2 text-base font-semibold text-accent">{aboutFacts[1]}</p>
+            <p class="mt-3 text-[15px] leading-relaxed text-inkDim">{aboutFacts[0]}</p>
           </div>
-          <ul class="space-y-3 pt-2">
-            {
-              aboutFacts.map((fact) => (
-                <li class="flex items-start gap-3 text-ink/90 text-[15px] leading-relaxed">
-                  <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-                  <span>{fact}</span>
-                </li>
-              ))
-            }
-            <li class="flex items-start gap-3 text-[15px] leading-relaxed">
-              <span class="mt-2.5 w-1.5 h-1.5 rounded-full bg-accent shrink-0" />
-              <a
-                href="/projects/"
-                class="font-medium text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent transition-all">See projects</a
-              >
-            </li>
-          </ul>
-          <div class="space-y-6 pt-4">
-            <div class="flex items-center gap-4">
+          <div class="space-y-4">
+            <ul class="flex flex-wrap gap-2">
+              {
+                aboutFacts.slice(2).map((fact) => (
+                  <li class="rounded-lg border border-line px-3 py-1.5 text-[13px] leading-snug text-inkDim">
+                    {fact}
+                  </li>
+                ))
+              }
+            </ul>
+            <a
+              href="/projects/"
+              class="group inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-accent transition-colors hover:text-accentDeep"
+            >
+              <span>See projects</span>
+              <Icon name="arrow" class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+            </a>
+          </div>
+          <div class="space-y-5">
+            <div class="flex items-center gap-2">
               <a
                 href={links.instagram}
                 target="_blank"
                 aria-label="Girius Instagram (opens in new tab)"
-                class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+                class="w-11 h-11 rounded-full border border-line flex items-center justify-center text-ink hover:text-accent hover:border-accent transition-colors duration-200"
               >
                 <Icon name="instagram" />
               </a>
@@ -154,7 +158,7 @@ const ogImage = 'https://gamedical.com.au/src/assets/images/girius-portrait.jpg'
                 href={links.facebook}
                 target="_blank"
                 aria-label="Girius Facebook (opens in new tab)"
-                class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+                class="w-11 h-11 rounded-full border border-line flex items-center justify-center text-ink hover:text-accent hover:border-accent transition-colors duration-200"
               >
                 <Icon name="facebook" />
               </a>
@@ -162,7 +166,7 @@ const ogImage = 'https://gamedical.com.au/src/assets/images/girius-portrait.jpg'
                 href={links.linkedin}
                 target="_blank"
                 aria-label="Girius LinkedIn (opens in new tab)"
-                class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+                class="w-11 h-11 rounded-full border border-line flex items-center justify-center text-ink hover:text-accent hover:border-accent transition-colors duration-200"
               >
                 <Icon name="linkedin" />
               </a>
@@ -171,7 +175,7 @@ const ogImage = 'https://gamedical.com.au/src/assets/images/girius-portrait.jpg'
               href={links.donate}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-primary w-full lg:w-auto">Donate</a
+              class="btn-primary w-full">Donate</a
             >
           </div>
         </div>
@@ -179,40 +183,43 @@ const ogImage = 'https://gamedical.com.au/src/assets/images/girius-portrait.jpg'
     </div>
   </section>
 
-  <section id="what-i-do" class="mt-36 md:mt-56 space-y-12 md:space-y-16">
+  <section id="what-i-do" class="mt-24 md:mt-40 space-y-12 md:space-y-16">
     <SectionHead
       title='What I <span class="italic font-normal">do</span>'
-      lede="Custom-engineered surgical instruments for wildlife and marine species."
+      lede="Most equipment used on wildlife was designed for a person, or for the pets that generate a profit. What I make is the opposite: designed once, for one animal, and built by hand. When the next animal needs the same thing, it becomes a repeatable product."
     />
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
       {
         whatIDo.map((item) => (
-          <Card class="group p-8 md:p-9 transition-all duration-300 hover:border-ink/20 hover:shadow-cardHover">
-            <div class="w-12 h-12 rounded-xl bg-accentTint text-accent font-serif text-lg font-medium flex items-center justify-center mb-6">
-              {item.n}
+          <Card class="p-8 md:p-9 transition-colors duration-300 hover:border-ink/20">
+            <div class="border-b border-line pb-5">
+              <span class="font-serif text-4xl leading-none tracking-tight text-accent">{item.n}</span>
             </div>
-            <h3 class="font-serif text-xl md:text-[1.35rem] font-medium tracking-tight leading-snug mb-3">
+            <h3 class="mt-6 font-serif text-xl md:text-[1.35rem] font-medium tracking-tight leading-snug">
               {item.title}
             </h3>
-            <p class="text-inkDim leading-relaxed text-[15px] md:text-base">{item.body}</p>
+            <p class="mt-4 text-inkDim leading-relaxed text-[15px] md:text-base">{item.body}</p>
           </Card>
         ))
       }
     </div>
   </section>
 
-  <section id="news" class="mt-36 md:mt-56 space-y-12 md:space-y-16">
-    <SectionHead title='GA Veterinary <span class="italic font-normal">in the news</span>' />
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+  <section id="news" class="mt-24 md:mt-40 space-y-12 md:space-y-16">
+    <SectionHead
+      title='GA Veterinary <span class="italic font-normal">in the news</span>'
+      lede="Australian and international press coverage of the devices, the animals they helped, and the design work behind them."
+    />
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
       {
         pressItems.map((item) => (
           <a
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            class="group block space-y-5"
+            class="group flex flex-col"
           >
-            <figure class="card-media">
+            <figure class="card-media aspect-[4/3]">
               <img
                 src={pressImages[item.img]}
                 alt={item.alt}
@@ -222,19 +229,17 @@ const ogImage = 'https://gamedical.com.au/src/assets/images/girius-portrait.jpg'
                 loading="lazy"
               />
             </figure>
-            <div class="space-y-3 px-1">
-              <h3 class="font-serif text-xl font-medium tracking-tight transition-colors duration-300 group-hover:text-accent">
-                {item.publisher}
-              </h3>
-              <p class="text-inkDim text-[15px] leading-relaxed">{item.body}</p>
-              <span class="inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-accent pt-1">
-                Read article{' '}
-                <Icon
-                  name="arrow"
-                  class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform"
-                />
-              </span>
-            </div>
+            <h3 class="mt-5 font-serif text-xl md:text-2xl font-medium tracking-tight leading-snug transition-colors duration-300 group-hover:text-accent">
+              {item.publisher}
+            </h3>
+            <p class="mt-3 text-inkDim text-[15px] leading-relaxed grow">{item.body}</p>
+            <span class="mt-4 inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-accent">
+              Read article{' '}
+              <Icon
+                name="arrow"
+                class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform"
+              />
+            </span>
           </a>
         ))
       }

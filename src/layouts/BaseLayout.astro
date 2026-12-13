@@ -37,8 +37,10 @@ const {
   description,
   canonicalPath,
   ogImage = `${site.url}/koala-header.jpg`,
-  ogImageWidth = 1536,
-  ogImageHeight = 468,
+  // Matches the real file in public/ (6144x1872); social scrapers use these to
+  // lay out the card, so they must not disagree with the bytes served.
+  ogImageWidth = 6144,
+  ogImageHeight = 1872,
   ogTitle = title,
   ogDescription = description,
   twitterTitle = ogTitle,

@@ -35,13 +35,14 @@ The dev server runs at `http://localhost:5173` (Astro 7 starts it in the backgro
 
 ## Features
 
-- **Multi-page site** Home, About, Projects, Contact, Privacy, and 404, sharing one design system.
+- **Multi-page site** Home, About, Projects, Contact, Privacy, FAQ, Custom instruments, Capabilities, six instrument pages and 404, sharing one design system.
 - **Responsive by default** tested across 6 viewports from 375px mobile to 1920px desktop.
 - **Ivory & Ink design system** a warm clinical palette (`#FAF7F1` paper, `#8A2F52` accent) defined once in Tailwind tokens.
 - **Project lightbox** click any project image to enlarge, with keyboard support and focus return.
-- **Contact form** spam honeypot and accessible success/error states built in. The submission backend is not built yet: production runs on VentraIP, where Netlify Forms does not exist.
+- **Contact form** posts to native Netlify Forms (`forms.provider = 'netlify'` in `src/data/site.ts`) with a honeypot and accessible success/error states. Registered in the Netlify project as `contact` and proven end to end on 13 December 2026 (see `docs/forms-notifications-2026-12-13.md`).
 - **Accessible (WCAG AA)** skip-link, visible focus rings, ARIA mobile menu, color-contrast-safe tokens.
-- **SEO & sharing** per-page meta, Open Graph / Twitter cards, structured data, sitemap, responsive hero images.
+- **SEO & sharing** per-page meta, Open Graph / Twitter cards, structured data (Organization, Product, Service, FAQPage), sitemap, `llms.txt`, responsive hero images.
+- **Legacy URLs preserved** the nine WordPress paths that mattered (`/bone-lever/`, `/craniotomyhook/`, `/needles/`, `/retractor/`, `/kocher-forceps/`, `/vgag/`, `/faq/`, `/custom-instruments/`, `/our-capabilities/`) are the routes, with a checked 301/410 map for the rest.
 
 ## Configuration
 
@@ -49,7 +50,7 @@ The dev server runs at `http://localhost:5173` (Astro 7 starts it in the backgro
 |----------|--------|-------------|
 | `VITE_WEB3FORMS_KEY` | Legacy | Leftover from an earlier Web3Forms backend. Not read by any code; safe to ignore. |
 
-No environment variables are required to build or run. The contact form's submission backend is still to be built; see `AGENTS.md`.
+No environment variables are required to build or run. The contact form submission backend is native Netlify Forms; see `AGENTS.md`.
 
 ## Development
 
@@ -58,6 +59,7 @@ npm run dev       # Astro dev server (localhost:5173, runs in the background)
 npm run build     # production build → dist/
 npm run preview   # Astro preview of the production build
 npm run serve:dist  # foreground static server for dist/, used by the tests
+npm run audit       # build + SEO inventory + legacy redirect verification
 ```
 
 Add a page: create `src/pages/<name>.astro`, render it through `BaseLayout.astro` with its title, description and `canonicalPath`, and add it to the nav and footer data in `src/data/site.ts`. Routes are clean URLs (`/about/`), not `.html`. See `AGENTS.md` for the full conventions checklist.
@@ -85,8 +87,9 @@ See [Commits](https://github.com/ExxonExxon/ga-veterinary-web/commits/main) and 
 
 ## Links
 
-- Production today (old WordPress site): https://gamedical.com.au
-- This build's preview: https://ga-veterinary.netlify.app
+- Production today (old WordPress site, on VentraIP): https://gamedical.com.au
+- This build, published on Netlify (project `ga-veterinary`): https://ga-veterinary.netlify.app
+- Not live on the apex domain: the DNS cutover of `gamedical.com.au` is pending the owner's approval, and nothing is deployed without it (see `docs/dns-cutover-plan-2026-12-14.md`).
 - Repository: https://github.com/ExxonExxon/ga-veterinary-web
 - Issue tracker: https://github.com/ExxonExxon/ga-veterinary-web/issues
 

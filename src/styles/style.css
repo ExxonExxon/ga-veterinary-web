@@ -201,8 +201,11 @@
   }
 
   /* ---------- Footer links ---------- */
+  /* Footer links carry their own 44x44 hit area (WCAG 2.5.8 target size), so the
+     lists that hold them no longer need row spacing to separate rows and a short
+     label such as "FAQ" still reaches the minimum target width. */
   .footer-link {
-    @apply text-[15px] font-medium text-ink/85 transition-colors duration-200;
+    @apply inline-flex min-h-11 min-w-11 items-center text-[15px] font-medium text-ink/85 transition-colors duration-200;
   }
   .footer-link:hover {
     color: var(--accent);
@@ -218,36 +221,113 @@
     footer > div > .grid {
       text-align: center;
     }
+    /* A short label inside a 44px-wide box would be re-centred by the
+       text-align above, pulling the visible word to the left. Centring the label
+       inside its own box keeps it exactly where it was: only the hit area grows. */
+    footer .footer-link {
+      justify-content: center;
+    }
     footer > div > .grid .flex.items-center {
       justify-content: center;
     }
   }
 
   /* ---------- Forms ---------- */
-  .form-label {
-    @apply block text-xs font-semibold uppercase tracking-[0.14em] text-inkDim mb-2;
+  /* The contact form reads as three short sections (details / organisation /
+     message). Each section opens with a micro-label and a hairline rule, so the
+     grouping is visible without adding panels or a new component language. */
+  .form-group {
+    @apply space-y-5;
   }
+  .form-group-label {
+    @apply flex items-center gap-3 pb-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-inkFaint;
+  }
+  .form-group-label::after {
+    content: '';
+    @apply h-px flex-1;
+    background: var(--line);
+  }
+
+  .form-field {
+    @apply space-y-1.5;
+  }
+  .form-label {
+    @apply block text-xs font-semibold uppercase tracking-[0.14em] text-inkDim;
+  }
+  .form-req {
+    @apply ml-0.5 font-semibold;
+    color: var(--accent);
+  }
+  .form-help {
+    @apply text-[13px] leading-relaxed text-inkFaint;
+  }
+
+  /* One height, one border, one focus treatment for every control. The 1px
+     border is ink at 50% (3.04:1 on the white card) so the field boundary
+     itself clears the 3:1 non-text contrast bar, not just the focus ring. */
   .form-input {
-    @apply w-full rounded-xl border border-line bg-paper px-5 py-3.5 text-base text-ink placeholder:text-inkFaint transition-colors duration-200 outline-none;
+    @apply w-full rounded-xl bg-surface px-4 py-3 text-base text-ink transition-colors duration-200 outline-none;
+    min-height: 3.25rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 50%, transparent);
+  }
+  .form-input:hover {
+    border-color: color-mix(in srgb, var(--ink) 65%, transparent);
   }
   .form-input:focus {
     border-color: var(--accent);
   }
+  /* The component layer's outline-none outranks the base :focus-visible rule,
+     so the site focus ring has to be restated here or fields lose it. */
+  .form-input:focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
   .form-input::placeholder {
     opacity: 1;
-    color: color-mix(in srgb, var(--ink) 38%, transparent);
+    color: color-mix(in srgb, var(--ink) 62%, transparent);
+  }
+  textarea.form-input {
+    @apply leading-relaxed;
   }
 
-  /* Form status messages AA on white card:
-     success #18794E (5.41:1) / error #A61B1B (7.52:1) */
+  /* Form status: a labelled message block. The "Error" / "Success" label is
+     text, so the state never depends on colour alone. Ratios on the tinted
+     panel: error #A61B1B (6.56:1) / success #18794E (4.84:1). */
   .form-status {
-    @apply text-sm font-medium mt-4;
+    @apply text-sm;
+  }
+  /* The status div ships empty and unstyled; hide it so the submit row keeps
+     its spacing until main.js writes a message into it. */
+  #form-status:empty,
+  .form-status:empty {
+    display: none;
+  }
+  .form-status.form-error,
+  .form-status.form-success {
+    @apply rounded-xl border-l-[3px] px-4 py-3 font-medium leading-relaxed;
+    border-left-color: currentColor;
+  }
+  .form-status.form-error::before,
+  .form-status.form-success::before {
+    @apply block pb-0.5 text-[11px] font-bold uppercase tracking-[0.14em];
+  }
+  .form-status.form-error::before {
+    content: 'Error';
+  }
+  .form-status.form-success::before {
+    content: 'Message sent';
   }
   .form-error {
     color: var(--error);
   }
   .form-success {
     color: var(--success);
+  }
+  .form-status.form-error {
+    background: color-mix(in srgb, var(--error) 8%, transparent);
+  }
+  .form-status.form-success {
+    background: color-mix(in srgb, var(--success) 8%, transparent);
   }
 }
 

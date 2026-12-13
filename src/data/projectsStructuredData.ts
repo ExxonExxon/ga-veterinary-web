@@ -2,18 +2,20 @@
 // in the committed src/projects.html: Organization, WebPage, BreadcrumbList,
 // ItemList (16 projects) and WebSite.
 //
-// The @id values keep the .html paths they are published under today. The
+// The page-scoped @id/url values use the Astro route /projects/ rather than the
+// old /projects.html, so they match the canonical URL BaseLayout emits. The
 // Organization block here deliberately has no hasOfferCatalog — the home page
 // entity carries that, this page's copy does not, so it is not reused from
 // structuredData.ts. Nothing beyond what projects.html emitted is added.
 
+import { site } from './site';
 export const projectsOrganization = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://gamedical.com.au/#organization",
+  "@id": `${site.url}/#organization`,
   "name": "GA Medical Veterinary",
-  "url": "https://gamedical.com.au/",
-  "logo": "https://gamedical.com.au/logo.png",
+  "url": `${site.url}/`,
+  "logo": `${site.url}/logo.png`,
   "description": "I design and build custom surgical devices and instruments for wildlife, marine mammals, fish, and birds.",
   "contactPoint": {
     "@type": "ContactPoint",
@@ -31,35 +33,35 @@ export const projectsOrganization = {
 export const projectsWebPage = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://gamedical.com.au/projects.html#webpage",
-  "url": "https://gamedical.com.au/projects.html",
+  "@id": `${site.url}/projects/#webpage`,
+  "url": `${site.url}/projects/`,
   "name": "Veterinary Engineering Projects | GA Medical Veterinary",
   "description": "Explore pioneering veterinary engineering projects including custom pelvic implants, micro fixation pins, laryngoscope blades, and surgical instruments for wildlife.",
   "isPartOf": {
     "@type": "WebSite",
-    "@id": "https://gamedical.com.au/#website"
+    "@id": `${site.url}/#website`
   },
   "about": {
-    "@id": "https://gamedical.com.au/#organization"
+    "@id": `${site.url}/#organization`
   }
 };
 
 export const projectsBreadcrumbList = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://gamedical.com.au/projects.html#breadcrumb",
+  "@id": `${site.url}/projects/#breadcrumb`,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://gamedical.com.au/"
+      "item": `${site.url}/`
     },
     {
       "@type": "ListItem",
       "position": 2,
       "name": "Projects",
-      "item": "https://gamedical.com.au/projects.html"
+      "item": `${site.url}/projects/`
     }
   ]
 };
@@ -67,7 +69,7 @@ export const projectsBreadcrumbList = {
 export const projectsItemList = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "@id": "https://gamedical.com.au/projects.html#itemlist",
+  "@id": `${site.url}/projects/#itemlist`,
   "name": "Veterinary Engineering Projects",
   "description": "Custom surgical device projects for wildlife, marine mammals, reptiles, fish, and birds.",
   "numberOfItems": 16,
@@ -174,9 +176,9 @@ export const projectsItemList = {
 export const projectsWebSite = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://gamedical.com.au/#website",
+  "@id": `${site.url}/#website`,
   "name": "GA Medical Veterinary",
-  "url": "https://gamedical.com.au/"
+  "url": `${site.url}/`
 };
 
 export const projectsJsonLd = [

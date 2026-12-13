@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import JsonLd from '../components/JsonLd.astro';
+import retractor from '../assets/images/instruments/soft-tissue-retractor.webp';
+import { organization, webSite } from '../data/aboutStructuredData';
+import { site } from '../data/site';
+
+const title = 'Custom Surgical Instrument Design & Development | GA Medical';
+const description = 'Custom surgical instruments designed, developed or refined for a specific procedure: concept, modelling, fabrication, delivery and IP-aware collaboration.';
+const url = new URL('/custom-instruments/', site.urlWithSlash).href;
+const blocks = [
+  organization,
+  webSite,
+  { '@context': 'https://schema.org', '@type': 'Service', name: 'Custom surgical instrument design and development', description, provider: { '@id': `${site.urlWithSlash}#organization` }, areaServed: 'Australia', serviceType: 'Surgical instrument design' },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${site.urlWithSlash}#website` }, about: { '@id': `${site.urlWithSlash}#organization` } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: site.urlWithSlash }, { '@type': 'ListItem', position: 2, name: 'Custom instruments', item: url } ] },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/custom-instruments/" bodyClass="bg-paper on-dark-hero">
+  <Fragment slot="jsonld">{blocks.map((block) => <JsonLd data={block} />)}</Fragment>
+  <Fragment slot="hero">
+    <Hero variant="page" title='Custom <span class="italic font-normal">instruments</span>' lede="Instruments designed, developed or refined for a specific procedure, and a partner for the engineering behind them." />
+  </Fragment>
+
+  <section class="space-y-8">
+    <SectionHead title="From concept to reality" />
+    <div class="max-w-3xl space-y-6 text-ink/90 leading-relaxed">
+      <p>We create unique instruments for specific procedures, modify existing instruments, or join a practice as a design and engineering partner to develop a concept.</p>
+      <p>We are not an instrument supplier that offers a design service. We are specialists in custom surgical instrumentation design and development: the work is problem solving, simplifying procedures, improving ergonomics, saving time, and getting the job done with better instrumentation.</p>
+      <p>If you have an idea or an instrumentation problem, a solution can be developed for it.</p>
+    </div>
+  </section>
+
+  <section class="mt-24 md:mt-40 space-y-8">
+    <SectionHead title="Case study: a hand-held retractor" />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-start">
+      <div class="space-y-6 text-ink/90 leading-relaxed max-w-3xl">
+        <p>The brief was one hand-held retractor that does the work of two, so the assistant is free for other tasks.</p>
+        <p>The concept was designed and computer-rendered, followed by a crafted, machined and hand-finished prototype, then clinical testing in use.</p>
+        <Button variant="ghost" href="/retractor/" label="See the retractor" arrow />
+      </div>
+      <figure class="card-media">
+        <img src={retractor.src} width="1007" height="704" alt="Hand-held soft tissue retractor by GA Medical" loading="lazy" class="media-img w-full h-auto" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="mt-24 md:mt-40 space-y-8">
+    <SectionHead title="Who we work with" />
+    <ul class="max-w-3xl text-ink/90 leading-relaxed list-disc pl-5 space-y-2 marker:text-accent">
+      <li>Surgeons</li><li>Doctors and hospital staff</li><li>Hospitals and clinics</li><li>Scientific facilities</li><li>Veterinary clinics and zoos</li><li>Implant developers and manufacturers</li><li>OEM manufacturers</li>
+    </ul>
+  </section>
+
+  <section class="mt-24 md:mt-40 space-y-8">
+    <SectionHead title="What we offer" />
+    <div class="max-w-3xl text-ink/90 leading-relaxed space-y-6">
+      <ul class="list-disc pl-5 space-y-2 marker:text-accent">
+        <li>Affordable, cost-effective solutions to an instrumentation need, with an agreed budget and terms</li>
+        <li>Design and engineering by us, manufacturing by one of our skilled partners, tailored to the need</li>
+        <li>Diverse manufacturing methods across partners, to optimise the outcome and the cost</li>
+        <li>Experience protecting novel ideas and developing them confidentially</li>
+        <li>Quality design for single parts, assemblies, prototypes, low-run quantities and custom consumables</li>
+      </ul>
+      <p><a class="text-accent underline underline-offset-4 hover:text-accentDeep" href="/our-capabilities/">See our capabilities</a> and <a class="text-accent underline underline-offset-4 hover:text-accentDeep" href="/faq/">see the FAQ</a>.</p>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="mt-24 md:mt-40 space-y-8 scroll-mt-24 md:scroll-mt-32">
+    <SectionHead title="How it works" />
+    <ol class="max-w-3xl text-ink/90 leading-relaxed list-decimal pl-5 space-y-4 marker:text-accent">
+      <li>Contact — email, call or SMS. We organise a time to discuss your requirements and ideas.</li>
+      <li>Concept development and refinement — we develop and engineer the concept.</li>
+      <li>Concept modelling — where it helps, a working model or rapid prototype to examine ergonomics and mechanical elements.</li>
+      <li>Manufacturing — you give the final go-ahead and fabrication begins.</li>
+      <li>Delivery — the finished instrument is delivered to you.</li>
+      <li>Monitoring and feedback — we want to hear how it performed.</li>
+    </ol>
+  </section>
+
+  <section class="mt-24 md:mt-40 space-y-8">
+    <SectionHead title="Intellectual property and novel design" />
+    <div class="max-w-3xl space-y-6 text-ink/90 leading-relaxed">
+      <p>If you have an idea for a new device with commercial merit, we will partner in developing it. We have experience with confidential projects and have patents pending and awarded.</p>
+      <p>Public exposure of an idea can hamper intellectual property protection later, so disclosure is kept to a minimum.</p>
+      <p><a class="text-accent underline underline-offset-4 hover:text-accentDeep" href="/faq/">See the FAQ</a>.</p>
+    </div>
+  </section>
+
+  <section class="mt-24 md:mt-40 space-y-8">
+    <SectionHead title="Sourcing" />
+    <p class="max-w-3xl text-ink/90 leading-relaxed">Not every instrument needs to be invented. Where one already exists, a sourcing service can save time and money.</p>
+  </section>
+
+  <section class="mt-24 md:mt-40">
+    <Card class="p-8 md:p-14">
+      <div class="space-y-6 max-w-3xl">
+        <h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.12]">Talk about a project</h2>
+        <p class="text-inkDim leading-relaxed">Tell me the species, the procedure and what the instrument has to do.</p>
+        <Button href="/contact/" label="Start a conversation" arrow />
+      </div>
+    </Card>
+  </section>
+</BaseLayout>

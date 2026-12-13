@@ -54,12 +54,15 @@ test.describe('August 2026 updates', () => {
     await expect(page.locator('footer a[href="https://www.facebook.com/gamedicalveterinary/"]').first()).toBeVisible();
   });
 
-  test('projects page: text, merged block, lightbox', async ({ page }) => {
+  test('projects page: intro text, lightbox', async ({ page }) => {
     await page.goto('/projects/');
     await expect(page.locator('body')).toContainText('Surgical instruments, orthopaedic devices, consumables and apparatus for wildlife, marine mammals, reptiles, fish, and birds.');
-    // "You can help too" flows in one block (no border-t divider before it)
-    const youCanHelp = await page.getByText(/You can help too\./i).first().innerText();
-    expect(youCanHelp).toContain('The design, engineering and development is mostly self-funded');
+    // 10 Dec 2026, owner-approved: the self-funded funding appeal was removed from
+    // this page and replaced by an intro paragraph under "Veterinary engineering".
+    await expect(page.locator('body')).not.toContainText(
+      'The design, engineering and development is mostly self-funded'
+    );
+    await expect(page.locator('#main-content')).toContainText("I make devices that don't exist yet.");
     // updated images are different files
     await expect(page.locator('img[alt="Extra Long Hypodermic Needles"]')).toHaveAttribute('data-lightbox', '');
     // lightbox: click first project image

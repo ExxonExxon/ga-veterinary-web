@@ -5,11 +5,20 @@
 # --- Security headers (SEO fix agent, audit 07) ---
 # CSP is already delivered as a <meta> in each page's <head>; it is intentionally
 # NOT duplicated as a header here to avoid breaking the Behold widget / Google Fonts
-# (see seo-audit/FIX-LOG.md H9). HSTS is served without 'preload' — the owner must
-# confirm the entire domain is HTTPS-only before adding preload.
+# (see seo-audit/FIX-LOG.md H9). This repository cannot control HSTS on this
+# Netlify project: at production cutover the effective policy, including
+# includeSubDomains and preload, must be confirmed in the Netlify dashboard,
+# because it applies to every gamedical.com.au subdomain, including mail and
+# webmail.
 [[headers]]
   for = "/*"
   [headers.values]
+    # Note: HSTS is set at site level in the Netlify project, not by this file.
+    # Netlify serves "max-age=31536000; includeSubDomains; preload" regardless of
+    # the value below, including when the line is removed entirely (measured on
+    # the live deploy, 13 December 2026). The declaration is kept to document
+    # intent; the effective policy must be set in the Netlify dashboard before
+    # production cutover.
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"

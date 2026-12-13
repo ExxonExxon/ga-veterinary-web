@@ -6,6 +6,7 @@
 
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JsonLd from '../components/JsonLd.astro';
+import { site } from '../data/site';
 
 const title = 'Page Not Found | GA Medical Veterinary';
 const description =
@@ -17,10 +18,10 @@ const ogDescription = 'The page you are looking for could not be found.';
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
-  '@id': 'https://gamedical.com.au/#organization',
+  '@id': `${site.urlWithSlash}#organization`,
   name: 'GA Medical Veterinary',
-  url: 'https://gamedical.com.au/',
-  logo: 'https://gamedical.com.au/logo.png',
+  url: site.urlWithSlash,
+  logo: `${site.urlWithSlash}logo.png`,
   description:
     'I design and build custom surgical devices and instruments for wildlife, marine mammals, fish, and birds.',
   contactPoint: {
@@ -39,29 +40,29 @@ const organization = {
 const webPage = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  '@id': 'https://gamedical.com.au/404.html#webpage',
-  url: 'https://gamedical.com.au/404.html',
+  '@id': `${site.urlWithSlash}404.html#webpage`,
+  url: `${site.urlWithSlash}404.html`,
   name: 'Page Not Found | GA Medical Veterinary',
   description: 'The page you are looking for could not be found.',
   isPartOf: {
     '@type': 'WebSite',
-    '@id': 'https://gamedical.com.au/#website',
+    '@id': `${site.urlWithSlash}#website`,
   },
   about: {
-    '@id': 'https://gamedical.com.au/#organization',
+    '@id': `${site.urlWithSlash}#organization`,
   },
 };
 
 const breadcrumbList = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
-  '@id': 'https://gamedical.com.au/404.html#breadcrumb',
+  '@id': `${site.urlWithSlash}404.html#breadcrumb`,
   itemListElement: [
     {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://gamedical.com.au/',
+      item: site.urlWithSlash,
     },
   ],
 };
@@ -69,9 +70,9 @@ const breadcrumbList = {
 const webSite = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  '@id': 'https://gamedical.com.au/#website',
+  '@id': `${site.urlWithSlash}#website`,
   name: 'GA Medical Veterinary',
-  url: 'https://gamedical.com.au/',
+  url: site.urlWithSlash,
 };
 
 const jsonLd = [organization, webPage, breadcrumbList, webSite];

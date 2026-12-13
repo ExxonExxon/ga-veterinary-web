@@ -2,8 +2,8 @@
 // /projects/ — port of the committed src/projects.html.
 //
 // Structure, copy and image contract are identical to the hand-written page:
-// shared hero, "Saving wildlife", the 16-card grid, the centred "Provide
-// assistance" band, then the catalogue card. Every card image (plus the
+// shared hero, "Saving wildlife", the 16-card grid with its intro, then the
+// catalogue card. Every card image (plus the
 // catalogue cover) keeps `data-lightbox` and its exact alt, because
 // src/scripts/main.js binds to `img[data-lightbox]` after hydration, copies
 // `alt` into the overlay caption and uses `currentSrc` for the enlargement.
@@ -16,8 +16,15 @@ import Card from '../components/Card.astro';
 import JsonLd from '../components/JsonLd.astro';
 
 import { catalogue, projects } from '../data/projects';
+import { instruments } from '../data/instruments';
 import { projectsJsonLd } from '../data/projectsStructuredData';
-import { links } from '../data/site';
+import { site } from '../data/site';
+
+// og:image must be a URL that exists in the build. The source path
+// (/src/assets/...) is not served, so resolve the imported asset — Astro emits
+// it under /_astro/ with a content hash.
+import sunBearImplant from '../assets/images/projects/sun-bear-implant.jpg';
+const ogImage = new URL(sunBearImplant.src, site.url).href;
 
 const title = 'Veterinary Engineering Projects | GA Medical Veterinary';
 const description =
@@ -32,9 +39,9 @@ const twitterDescription =
   title={title}
   description={description}
   canonicalPath="/projects/"
-  ogImage="https://gamedical.com.au/src/assets/images/projects/sun-bear-implant.jpg"
-  ogImageWidth={1024}
-  ogImageHeight={576}
+  ogImage={ogImage}
+  ogImageWidth={1280}
+  ogImageHeight={720}
   ogTitle={title}
   ogDescription={ogDescription}
   twitterTitle={title}
@@ -65,10 +72,17 @@ const twitterDescription =
     </div>
   </section>
 
-  <section class="mt-36 md:mt-56 space-y-12 md:space-y-16">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
-      <SectionHead title='Veterinary <span class="italic font-normal">engineering</span>' />
-      <p class="micro-label shrink-0 hidden md:block">Click any image to enlarge</p>
+  <section class="mt-24 md:mt-40 space-y-12 md:space-y-16">
+    <div class="space-y-6">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+        <SectionHead title='Veterinary <span class="italic font-normal">engineering</span>' />
+        <p class="micro-label shrink-0 hidden md:block">Click any image to enlarge</p>
+      </div>
+      <p class="text-lg md:text-xl text-inkDim leading-relaxed max-w-3xl">
+        I make devices that don't exist yet. Most of the work below was built for one animal at a
+        time, to fit the anatomy in front of me. Some of it has since become a repeatable product;
+        some will never be made again.
+      </p>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6 md:gap-8">
       {
@@ -90,7 +104,13 @@ const twitterDescription =
             </div>
             <div class="p-6 space-y-2">
               <h3 class="font-serif text-xl font-medium tracking-tight leading-snug">
-                {project.title}
+                {project.href ? (
+                  <a href={project.href} class="transition-colors duration-200 hover:text-accent">
+                    {project.title}
+                  </a>
+                ) : (
+                  project.title
+                )}
               </h3>
               <p class="text-inkDim text-[15px] leading-relaxed" set:html={project.body} />
             </div>
@@ -98,23 +118,26 @@ const twitterDescription =
         ))
       }
     </div>
+
+    {/* The six named instruments that keep their own legacy URLs. They are the
+        deepest pages on the site, so every one of them is linked from here. */}
+    <div class="mt-16 md:mt-20 border-t border-line pt-8 md:pt-10">
+      <p class="micro-label">Named instrument pages</p>
+      <ul class="mt-2 flex flex-wrap gap-x-8 gap-y-1">
+        {
+          instruments.map((instrument) => (
+            <li>
+              <a href={`/${instrument.slug}/`} class="footer-link inline-flex min-h-11 items-center">
+                {instrument.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
   </section>
 
-  <section class="mt-36 md:mt-56 space-y-12 text-center">
-    <div class="max-w-3xl mx-auto space-y-6 text-ink/90 leading-relaxed">
-      <p>
-        The design, engineering and development is mostly self-funded, so there's a limit to what I
-        can take on. The process is slow and expensive, and I wish I could do more. You can help
-        too. With more support, I could get veterinarians the devices they need to make their
-        animals' lives better.
-      </p>
-    </div>
-    <div class="flex justify-center">
-      <Button variant="primary" href={links.donate} label="Provide assistance" external />
-    </div>
-  </section>
-
-  <section class="mt-36 md:mt-56">
+  <section class="mt-24 md:mt-40">
     <Card class="p-8 md:p-14">
       <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
         <div class="space-y-8 lg:w-3/5 lg:order-2">

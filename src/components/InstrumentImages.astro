@@ -1,0 +1,39 @@
+---
+// The instrument photographs, as the .card-media figures the rest of the site
+// uses. Extracted so the same markup can sit either beside the prose or above
+// it, depending on how much copy the instrument has.
+//
+// The frame is capped at the file's own pixel width, never the image inside it:
+// a small original (the craniotomy hook is 536 px wide) is not blown up past
+// its own pixels in a wide column, and the card hugs it instead of showing an
+// empty strip of background beside it. Larger photographs are unaffected
+// because the cap sits above the column width.
+
+import type { InstrumentImage } from '../data/instruments';
+
+interface Props {
+  images: InstrumentImage[];
+  class?: string;
+}
+
+const { images, class: className = '' } = Astro.props;
+---
+
+<div class:list={['space-y-6', className]}>
+  {
+    images.map((image) => (
+      <figure class="card-media" style={{ maxWidth: `${image.width}px` }}>
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+          class="w-full h-auto"
+          data-lightbox
+        />
+      </figure>
+    ))
+  }
+</div>

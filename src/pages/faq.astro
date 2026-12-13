@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { organization, webSite } from '../data/aboutStructuredData';
+import { site } from '../data/site';
+
+const title = 'FAQ | Custom Surgical Instrument Design & Manufacture';
+const description = 'Answers on custom veterinary instruments, small batch manufacturing, working with other manufacturers, and protecting an idea before it is developed.';
+const reasons = [
+  'Ability to choose manufacturing partners from Europe to Asia, to meet custom demands',
+  'Work to an agreed budget',
+  'Diverse manufacturing techniques, so the most cost-effective method can be chosen for the job',
+  'Low overheads and operational costs, passed on in the price',
+  'Experience with intellectual property and protecting an idea',
+  'The ability to choose partners with CE certification, FDA certification and various types of ISO certification',
+  "A commitment to the client's schedule",
+  'Input from a specialised engineer, industrial designer and manufacturing technician, and from the client',
+  'Personalisation: ergonomic elements, colour coding and laser marking',
+];
+const questions = [
+  { question: 'Why GA Medical?', answer: reasons.join('; ') + '.' },
+  { question: 'Do you produce custom veterinary instruments?', answer: 'Yes. We specialise in developing instruments and consumables for veterinary surgeons and for specific animals, including birds and mammals. We have developed a line of unique instruments for diprotodonts, cetaceans and the treatment of small bird wing fractures, and we continue working on new devices for what we call the niche, under-serviced fauna.' },
+  { question: 'Do you work with other local instrument manufacturers?', answer: 'Yes. We sometimes consult with other manufacturers, assisting them with design and engineering problems.' },
+  { question: 'Can a small batch be made for colleagues who need the same instrument?', answer: 'Yes. We can manufacture as many instruments as are needed, and facilitating a batch run for a group of colleagues would also reduce the unit price.' },
+  { question: 'Can you help protect an idea for a new instrument?', answer: 'We have clients with proprietary ideas, so working with new intellectual property and non-disclosure is familiar ground. We can partner in developing a new idea, protecting the IP, including developing a patent, and avoiding the disclosure pitfalls that can compromise it. We have developed patented instruments and have access to patent attorneys in Australia, Europe and the United States.' },
+];
+const url = new URL('/faq/', site.urlWithSlash).href;
+const blocks = [
+  organization,
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer } })) },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${site.urlWithSlash}#website` }, about: { '@id': `${site.urlWithSlash}#organization` } },
+  webSite,
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: site.urlWithSlash }, { '@type': 'ListItem', position: 2, name: 'FAQ', item: url } ] },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/faq/" bodyClass="bg-paper on-dark-hero">
+  <Fragment slot="jsonld">{blocks.map((block) => <JsonLd data={block} />)}</Fragment>
+  <Fragment slot="hero">
+    <Hero variant="page" title="FAQ" lede="Questions about custom instrument work: what we make, who it is for, and how confidential projects are handled." />
+  </Fragment>
+
+  <div class="max-w-3xl space-y-12 md:space-y-16">
+    {questions.map((item, index) => (
+      <section class="space-y-6">
+        <h2 class="font-serif text-2xl md:text-3xl font-medium tracking-tight leading-snug">{item.question}</h2>
+        <div class="text-ink/90 leading-relaxed space-y-4">
+          {index === 0 ? (
+            <ul class="list-disc pl-5 space-y-2 marker:text-accent">{reasons.map((reason) => <li>{reason}</li>)}</ul>
+          ) : (
+            <p>{item.answer}{index === 1 && <> <a class="text-accent underline underline-offset-4 hover:text-accentDeep" href="/projects/">See the projects</a>.</>}</p>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+
+  <section class="mt-24 md:mt-40">
+    <Card class="p-8 md:p-14">
+      <div class="space-y-6 max-w-3xl">
+        <h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.12]">Still have a question?</h2>
+        <p class="text-inkDim leading-relaxed">Get in touch to discuss your question.</p>
+        <Button variant="ghost" href="/contact/" label="Ask me directly" arrow />
+        <ul class="list-disc pl-5 space-y-2 marker:text-accent text-ink/90 leading-relaxed">
+          <li><a class="text-accent underline underline-offset-4 hover:text-accentDeep" href="/custom-instruments/">Custom instruments</a></li>
+          <li><a class="text-accent underline underline-offset-4 hover:text-accentDeep" href="/our-capabilities/">Our capabilities</a></li>
+        </ul>
+      </div>
+    </Card>
+  </section>
+</BaseLayout>

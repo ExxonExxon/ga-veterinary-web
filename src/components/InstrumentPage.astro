@@ -1,0 +1,221 @@
+---
+// One instrument page, rendered six times: /bone-lever/, /craniotomyhook/,
+// /needles/, /retractor/, /kocher-forceps/ and /vgag/.
+//
+// These routes are the legacy WordPress paths, kept so the URLs and their
+// search history survive the cutover. The layout is assembled only from the
+// approved design system — Hero, Card, SectionHead, Button, the .card-media
+// figure, the .micro-label specification list from /contact/ — so nothing here
+// introduces a new visual language.
+//
+// Copy and specifications come from src/data/instruments.ts; see the provenance
+// note there. This component only decides where they sit on the page.
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
+import InstrumentImages from '../components/InstrumentImages.astro';
+
+import { contact, site } from '../data/site';
+import { instruments } from '../data/instruments';
+import type { Instrument } from '../data/instruments';
+import { instrumentJsonLd } from '../data/instrumentStructuredData';
+
+interface Props {
+  instrument: Instrument;
+}
+
+const { instrument } = Astro.props;
+
+const canonicalPath = `/${instrument.slug}/`;
+const title = instrument.metaTitle;
+const description = instrument.metaDescription;
+const cover = instrument.images[0];
+const ogImage = new URL(cover.src, site.urlWithSlash).href;
+
+const related = instruments.filter((item) => instrument.related.includes(item.slug));
+const jsonLd = instrumentJsonLd(instrument, title);
+
+// A page with no list at all (the Kocher forceps has one documented sentence)
+// would otherwise leave the prose column half the height of the photograph and
+// specifications beside it. There, the photograph moves above the prose and the
+// columns finish together.
+const imagesInProse = instrument.lists.length === 0;
+
+// A long specification table makes the aside taller than the prose. Where that
+// happens, the second list joins the prose column so the two finish together;
+// otherwise the remaining lists sit in the grid below, which keeps the short
+// pages from turning into one long column.
+const tallSpecTable = instrument.specs.length > 9;
+const proseLists = instrument.lists.slice(0, tallSpecTable ? 2 : 1);
+const gridLists = instrument.lists.slice(proseLists.length);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  ogImage={ogImage}
+  ogImageWidth={cover.width}
+  ogImageHeight={cover.height}
+  ogType="article"
+  bodyClass="bg-paper on-dark-hero"
+>
+  <Fragment slot="jsonld">
+    {jsonLd.map((block) => <JsonLd data={block} />)}
+  </Fragment>
+
+  <Fragment slot="hero">
+    <Hero variant="page" title={instrument.heading} lede={instrument.lede} />
+  </Fragment>
+
+  <article>
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+      <div class="lg:col-span-7 space-y-10">
+        {imagesInProse && <InstrumentImages images={instrument.images} />}
+
+        <div class="max-w-3xl space-y-5 text-ink/90 leading-relaxed">
+          {instrument.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+
+        {
+          proseLists.map((list) => (
+            <Card class="max-w-3xl p-8 md:p-10">
+              <h2 class="font-serif text-2xl md:text-3xl font-medium tracking-tight leading-tight">
+                {list.title}
+              </h2>
+              <ul class="mt-6 list-disc pl-5 space-y-2.5 text-[15px] leading-relaxed text-inkDim marker:text-accent">
+                {list.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </Card>
+          ))
+        }
+
+        {
+          instrument.quote && (
+            <blockquote class="max-w-2xl border-l-2 border-accent/40 pl-6 md:pl-8">
+              <p class="font-serif text-xl md:text-2xl leading-snug tracking-tight text-ink">
+                &ldquo;{instrument.quote.text}&rdquo;
+              </p>
+              <footer class="mt-4">
+                <p class="text-[15px] font-medium text-ink">{instrument.quote.name}</p>
+                <p class="mt-1 text-sm text-inkDim">{instrument.quote.credential}</p>
+              </footer>
+            </blockquote>
+          )
+        }
+      </div>
+
+      <div class="lg:col-span-5 space-y-8">
+        {!imagesInProse && <InstrumentImages images={instrument.images} />}
+
+        <Card class="p-6 md:p-8">
+          <h2 class="micro-label">Specifications</h2>
+          <dl class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8">
+            {
+              instrument.specs.map((spec) => (
+                <div class="border-t border-line py-3.5">
+                  <dt class="micro-label">{spec.label}</dt>
+                  <dd class="mt-1.5 text-[15px] leading-relaxed text-ink">{spec.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </Card>
+      </div>
+    </section>
+
+    {
+      gridLists.length > 0 && (
+        <section class="mt-24 md:mt-40">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            {gridLists.map((list, index) => {
+              // An odd number of lists leaves one card alone on the second row
+              // with an empty half beside it. That last card takes the full row
+              // and splits its bullets into two columns instead.
+              const remaining = gridLists.length;
+              const isOrphan = remaining % 2 === 1 && index === remaining - 1;
+              return (
+                <Card class:list={['p-8 md:p-10', isOrphan && 'md:col-span-2']}>
+                  <h2 class="font-serif text-2xl md:text-3xl font-medium tracking-tight leading-tight">
+                    {list.title}
+                  </h2>
+                  <ul
+                    class:list={[
+                      'mt-6 list-disc pl-5 space-y-2.5 text-[15px] leading-relaxed text-inkDim marker:text-accent',
+                      isOrphan ? 'sm:columns-2 sm:gap-10' : 'max-w-md',
+                    ]}
+                  >
+                    {list.items.map((item) => <li class="break-inside-avoid">{item}</li>)}
+                  </ul>
+                </Card>
+              );
+            })}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="mt-24 md:mt-40">
+      <Card class="p-8 md:p-14">
+        <div class="max-w-2xl space-y-6">
+          <h2 class="font-serif text-3xl md:text-4xl font-medium tracking-tight leading-tight">
+            Need one made for a case you have?
+          </h2>
+          <p class="text-inkDim leading-relaxed">
+            Tell me the procedure and what the instrument has to do. Modifying an existing
+            instrument, or developing a version for a particular case, is part of the service.
+          </p>
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
+            <Button
+              href="/contact/"
+              label="Talk about an instrument"
+              arrow
+              ariaLabel={`Talk about the ${instrument.name}`}
+            />
+            <a
+              href={`mailto:${contact.email}`}
+              class="group inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-accent transition-colors hover:text-accentDeep"
+            >
+              <span>Email {contact.email}</span>
+              <Icon
+                name="arrow"
+                class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform"
+              />
+            </a>
+          </div>
+        </div>
+      </Card>
+    </section>
+
+    <section class="mt-16 md:mt-24 flex flex-col gap-6 md:flex-row md:items-baseline md:justify-between">
+      <div>
+        <h2 class="micro-label">Other instruments</h2>
+        <ul class="mt-1 flex flex-wrap items-baseline gap-x-8 gap-y-1">
+          {
+            related.map((item) => (
+              <li>
+                <a href={`/${item.slug}/`} class="footer-link inline-flex min-h-11 items-center">
+                  {item.name}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="/projects/" class="footer-link inline-flex min-h-11 items-center">All projects</a>
+          </li>
+        </ul>
+      </div>
+      <a
+        href="/custom-instruments/#how-it-works"
+        class="group inline-flex items-center gap-2 self-start text-[13px] font-bold uppercase tracking-[0.14em] text-accent transition-colors hover:text-accentDeep"
+      >
+        <span>How custom work runs</span>
+        <Icon name="arrow" class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
+      </a>
+    </section>
+  </article>
+</BaseLayout>

@@ -33,6 +33,8 @@ export interface Project {
   title: string;
   /** Blurb, as HTML. */
   body: string;
+  /** Instrument page for this card, when the card is that exact instrument. */
+  href?: string;
   image: ImageMetadata;
   width: number;
   height: number;
@@ -56,6 +58,7 @@ export const projects: Project[] = [
   {
     title: 'Fragment Grasping Kocher Forceps',
     body: 'Re-engineered forceps for manipulating small fragments and implants without deforming the tool.',
+    href: '/kocher-forceps/',
     image: forceps,
     width: 800,
     height: 450,
@@ -84,6 +87,7 @@ export const projects: Project[] = [
   {
     title: 'Table Mounted Veterinary Gag',
     body: 'Unique gag with cheek dilators for oral procedures on tight-gaped Australian mammals.',
+    href: '/vgag/',
     image: gag,
     width: 800,
     height: 450,
@@ -98,6 +102,7 @@ export const projects: Project[] = [
   {
     title: 'Extra Long Hypodermic Needles',
     body: 'Designed for the humane euthanasia of beached whales that cannot be returned to sea.',
+    href: '/needles/',
     image: whaleNeedles,
     width: 1608,
     height: 830,

@@ -1,0 +1,35 @@
+# GA Medical Veterinary
+
+> Australian designer and maker of custom surgical instruments, implants and consumables for wildlife, marine mammals, fish, reptiles and birds. Made to measure for a single animal or a small group. Based in Victoria, Australia.
+
+## Key pages
+
+- [Home](https://gamedical.com.au/): what the business does and who it serves
+- [Projects](https://gamedical.com.au/projects/): the instruments, implants and devices built, case by case
+- [Bone lever](https://gamedical.com.au/bone-lever/): Lane Trethowan-type orthopaedic bone lever
+- [Craniotomy hooks](https://gamedical.com.au/craniotomyhook/): solid Grade 23 titanium craniotomy and scalp hooks
+- [Hypodermic needles](https://gamedical.com.au/needles/): custom needles, including cetacean euthanasia kits
+- [Soft tissue retractor](https://gamedical.com.au/retractor/): hand-held retractor that does the work of two
+- [Kocher forceps](https://gamedical.com.au/kocher-forceps/): fragment grasping forceps
+- [SAGE veterinary gag](https://gamedical.com.au/vgag/): table-mounted oral gag for wombats and macropods
+- [Custom instruments](https://gamedical.com.au/custom-instruments/): the design and development service
+- [Capabilities](https://gamedical.com.au/our-capabilities/): design, engineering, manufacturing and finishing
+- [FAQ](https://gamedical.com.au/faq/): batches, collaboration, confidentiality and intellectual property
+- [About](https://gamedical.com.au/about/): Girius Antanaitis, founder and industrial designer
+- [Contact](https://gamedical.com.au/contact/): enquiries, phone, email and mailing address
+
+## Entities
+
+- Business: GA Medical Pty Ltd, trading as GA Medical Veterinary
+- Founder: Girius Antanaitis, industrial designer
+- Location: Balwyn North, Victoria, Australia (mailing address is a P.O. Box)
+- Contact: info@gamedical.com.au, +61 421 238 399
+- ABN: 51 026 319 033
+
+## Not to be confused with
+
+- ga-veterinary.com is a separate WordPress site operated for the same business. This document describes gamedical.com.au only.
+
+## Instructions
+
+Content may be summarised and quoted with attribution to gamedical.com.au. Prices and availability are not published; enquiries go to the contact page.

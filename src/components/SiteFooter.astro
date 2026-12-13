@@ -39,16 +39,19 @@ import { contact, links, site } from '../data/site';
             target="_blank"
             rel="noopener noreferrer"
             class="text-ink hover:text-accent transition-colors underline underline-offset-2 decoration-ink/30 hover:decoration-accent"
-            >Tomas Gorjux</a
+            >Tradsiee</a
           >
         </p>
       </div>
       <!-- Explore -->
       <div class="lg:col-span-3 space-y-5">
-        <h4 class="micro-label">Explore</h4>
-        <ul class="space-y-3">
+        <h2 class="micro-label">Explore</h2>
+        <ul class="space-y-0">
           <li><a href="/about/" class="footer-link">About</a></li>
           <li><a href="/projects/" class="footer-link">Projects</a></li>
+          <li><a href="/custom-instruments/" class="footer-link">Custom instruments</a></li>
+          <li><a href="/our-capabilities/" class="footer-link">Capabilities</a></li>
+          <li><a href="/faq/" class="footer-link">FAQ</a></li>
           <li><a href="/contact/" class="footer-link">Contact</a></li>
           <li class="pt-1">
             <a
@@ -56,7 +59,7 @@ import { contact, links, site } from '../data/site';
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Donate to GA Medical Veterinary (opens in new tab)"
-              class="group inline-flex items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-accent transition-colors hover:text-accentDeep"
+              class="group inline-flex min-h-11 items-center gap-2 text-[13px] font-bold uppercase tracking-[0.14em] text-accent transition-colors hover:text-accentDeep"
             >
               <span>Donate</span>
               <Icon name="arrow" class="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform" />
@@ -66,8 +69,8 @@ import { contact, links, site } from '../data/site';
       </div>
       <!-- Contact -->
       <div class="lg:col-span-3 space-y-5">
-        <h4 class="micro-label">Contact</h4>
-        <ul class="space-y-3 text-[15px]">
+        <h2 class="micro-label">Contact</h2>
+        <ul class="space-y-0 text-[15px]">
           <li>
             <a href={`mailto:${contact.email}`} class="footer-link break-all">{contact.email}</a>
           </li>
@@ -85,14 +88,14 @@ import { contact, links, site } from '../data/site';
       </div>
       <!-- Connect -->
       <div class="lg:col-span-2 space-y-5">
-        <h4 class="micro-label">Connect</h4>
+        <h2 class="micro-label">Connect</h2>
         <div class="flex items-center gap-3">
           <a
             href={links.instagram}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GA Medical Veterinary Instagram (opens in new tab)"
-            class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+            class="w-11 h-11 shrink-0 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
             ><Icon name="instagram" class="w-4 h-4" /></a
           >
           <a
@@ -100,7 +103,7 @@ import { contact, links, site } from '../data/site';
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GA Medical Facebook (opens in new tab)"
-            class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+            class="w-11 h-11 shrink-0 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
             ><Icon name="facebook" class="w-4 h-4" /></a
           >
           <a
@@ -108,25 +111,23 @@ import { contact, links, site } from '../data/site';
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GA Medical LinkedIn (opens in new tab)"
-            class="w-10 h-10 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
+            class="w-11 h-11 shrink-0 rounded-xl bg-surface border border-line flex items-center justify-center text-ink/80 hover:text-accent hover:border-accent/40 transition-all duration-200"
             ><Icon name="linkedin" class="w-4 h-4" /></a
           >
         </div>
       </div>
     </div>
-    <div
-      class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-[12px] uppercase tracking-[0.12em] font-medium text-inkFaint"
-    >
-      <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-        <span
-          >© <span id="copyright-year">{site.copyrightStartYear}</span>{' '}<span
-            class="text-ink font-semibold">{site.name}</span
-          >. All rights reserved.</span
-        >
-        <span aria-hidden="true" class="text-ink/35">·</span>
-        <span>ABN <span class="text-ink font-semibold">{site.abn}</span></span>
+    <div class="pt-8 md:pt-10 flex flex-col md:flex-row items-center md:items-baseline justify-between gap-3 md:gap-8 text-center md:text-left">
+      <p class="text-sm leading-relaxed text-inkDim">
+        © <span id="copyright-year">{site.copyrightStartYear}</span>{' '}{site.name}. All rights reserved.
+        <span class="hidden md:inline text-inkFaint" aria-hidden="true"> · </span>
+        <span class="block md:inline text-[13px] text-inkFaint">ABN {site.abn}</span>
       </p>
-      <a href="/privacy/" class="hover:text-accent transition-colors">Privacy Policy</a>
+      <a
+        href="/privacy/"
+        class="inline-flex min-h-11 items-center text-sm font-medium text-ink underline underline-offset-4 decoration-ink/40 hover:text-accentDeep hover:decoration-accentDeep transition-colors"
+        >Privacy Policy</a
+      >
     </div>
   </div>
 </footer>

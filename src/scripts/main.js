@@ -10,6 +10,31 @@ const init = () => {
 
     let isMenuOpen = false;
 
+    // aria-modal="true" only tells the truth when the rest of the document is
+    // really unreachable. Overlays register here so the page behind them is
+    // inert while open, without ever dropping an `inert` that markup set (the
+    // closed mobile menu is inert from the start).
+    const inertOwners = new Map();
+    const setPageInert = (token, except, on) => {
+        Array.from(document.body.children).forEach((el) => {
+            if (except.includes(el)) return;
+            const owners = inertOwners.get(el);
+            if (on) {
+                if (!owners && el.hasAttribute('inert')) return;
+                const next = owners || new Set();
+                next.add(token);
+                inertOwners.set(el, next);
+                el.setAttribute('inert', '');
+            } else if (owners) {
+                owners.delete(token);
+                if (owners.size === 0) {
+                    inertOwners.delete(el);
+                    el.removeAttribute('inert');
+                }
+            }
+        });
+    };
+
     const focusableSelector = 'a[href]:not([inert]), button:not([disabled]):not([inert]), [tabindex]:not([tabindex="-1"]):not([inert])';
 
     const getMenuFocusables = () => {
@@ -52,6 +77,7 @@ const init = () => {
             mobileMenu.removeAttribute('inert');
             mobileMenuOpen.setAttribute('aria-expanded', 'true');
             document.body.classList.add('overflow-hidden');
+            setPageInert('mobile-menu', [mobileMenu], true);
 
             setTimeout(() => mobileMenuClose.focus(), 60);
         } else {
@@ -60,6 +86,7 @@ const init = () => {
             mobileMenu.setAttribute('inert', '');
             mobileMenuOpen.setAttribute('aria-expanded', 'false');
             document.body.classList.remove('overflow-hidden');
+            setPageInert('mobile-menu', [], false);
 
             mobileMenuOpen.focus();
         }
@@ -81,11 +108,22 @@ const init = () => {
     document.addEventListener('keydown', trapFocus);
     mobileMenu.addEventListener('click', onBackdropClick);
 
-    // Handle Contact Form via Netlify Forms
+    // Netlify remains the default; the PHP form obtains a short-lived token.
     const contactForm = document.getElementById('contact-form');
     if (contactForm) {
         const formStatus = document.getElementById('form-status');
         const honeypot = document.getElementById('website');
+        const phpForm = contactForm.getAttribute('action') === '/contact.php';
+        const getToken = async () => {
+            const response = await fetch('/contact.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'action=token'
+            });
+            if (!response.ok) throw new Error('Token unavailable');
+            return (await response.json()).token;
+        };
+        let tokenPromise = phpForm ? getToken().catch(() => null) : null;
 
         contactForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -112,7 +150,15 @@ const init = () => {
 
             try {
                 const formData = new FormData(contactForm);
-                const response = await fetch('/', {
+                if (phpForm) {
+                    const token = await tokenPromise;
+                    if (!token) {
+                        tokenPromise = getToken().catch(() => null);
+                        throw new Error('Token unavailable');
+                    }
+                    formData.set('token', token);
+                }
+                const response = await fetch(phpForm ? '/contact.php' : '/', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
                     body: new URLSearchParams(formData).toString()
@@ -120,6 +166,7 @@ const init = () => {
 
                 if (response.ok) {
                     contactForm.reset();
+                    if (phpForm) tokenPromise = getToken().catch(() => null);
                     // Reset the button to its resting state; success is communicated
                     // by the aria-live status (green `form-success`), not by mutating
                     // the button colour outside the design system.
@@ -132,6 +179,7 @@ const init = () => {
                         formStatus.className = 'form-status form-success';
                     }
                 } else {
+                    if (phpForm && response.status === 403) tokenPromise = getToken().catch(() => null);
                     throw new Error('Bad response');
                 }
             } catch {
@@ -209,6 +257,11 @@ const init = () => {
         overlay.setAttribute('role', 'dialog');
         overlay.setAttribute('aria-modal', 'true');
         overlay.setAttribute('aria-label', 'Image viewer');
+        // The overlay stays in the layout and is only hidden with opacity, so it
+        // has to be taken out of the accessibility tree and the tab order while
+        // it is closed, or its close button is an invisible tab stop.
+        overlay.setAttribute('aria-hidden', 'true');
+        overlay.setAttribute('inert', '');
         overlay.innerHTML = `
             <div class="lightbox-figure">
                 <img class="lightbox-img" src="" alt="">
@@ -226,19 +279,48 @@ const init = () => {
         const closeBtn = overlay.querySelector('.lightbox-close');
         let lastFocused = null;
 
+        // aria-modal="true" claims the rest of the document is unreachable, so
+        // make that true while the viewer is open.
+        // Only the close button is focusable inside the viewer, so keep Tab on it.
+        const trapLightboxFocus = (e) => {
+            if (e.key !== 'Tab' || !overlay.classList.contains('open')) return;
+            const focusables = Array.from(
+                overlay.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+            );
+            if (focusables.length === 0) return;
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (!overlay.contains(document.activeElement)) {
+                e.preventDefault();
+                first.focus();
+            } else if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        };
+
         const openLightbox = (imgEl) => {
             lastFocused = document.activeElement;
             overlayImg.src = imgEl.currentSrc || imgEl.src;
             overlayImg.alt = imgEl.alt;
             caption.textContent = imgEl.alt;
+            overlay.removeAttribute('inert');
+            overlay.setAttribute('aria-hidden', 'false');
             overlay.classList.add('open');
             document.body.classList.add('overflow-hidden');
+            setPageInert('lightbox', [overlay], true);
             closeBtn.focus();
         };
 
         const closeLightbox = () => {
             overlay.classList.remove('open');
             document.body.classList.remove('overflow-hidden');
+            overlay.setAttribute('aria-hidden', 'true');
+            overlay.setAttribute('inert', '');
+            setPageInert('lightbox', [], false);
             overlayImg.removeAttribute('src');
             if (lastFocused) lastFocused.focus();
         };
@@ -260,6 +342,7 @@ const init = () => {
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay) closeLightbox();
         });
+        document.addEventListener('keydown', trapLightboxFocus);
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && overlay.classList.contains('open')) {
                 closeLightbox();

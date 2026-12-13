@@ -2,16 +2,28 @@
 // Every string here was copied verbatim from the committed src/*.html files.
 // Do not normalise: the site publishes these exactly as written.
 
+// Canonical origin, defined once. `SITE_ORIGIN` overrides it at build time and
+// is read by astro.config.mjs too, so `site` (and every absolute URL derived
+// from it) moves with the config instead of being typed twice. The default is
+// the live production domain: this site replaces gamedical.com.au.
+const buildEnv =
+  (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+
+export const origin = (buildEnv.SITE_ORIGIN ?? 'https://gamedical.com.au').replace(/\/+$/, '');
+
 export const site = {
   name: 'GA Medical Veterinary',
   legalName: 'GA Medical Pty Ltd',
   abn: '51 026 319 033',
-  url: 'https://gamedical.com.au',
-  urlWithSlash: 'https://gamedical.com.au/',
+  url: origin,
+  urlWithSlash: `${origin}/`,
   locale: 'en_AU',
   lang: 'en-AU',
   copyrightStartYear: 2024,
 } as const;
+
+// Keep Netlify until the PHP endpoint has passed its separate go-live gates.
+export const forms: { provider: 'netlify' | 'php' } = { provider: 'netlify' };
 
 export const contact = {
   email: 'info@gamedical.com.au',
@@ -36,7 +48,7 @@ export const links = {
   instagram: 'https://www.instagram.com/ga_veterinary/',
   facebook: 'https://www.facebook.com/gamedicalveterinary/',
   linkedin: 'https://au.linkedin.com/in/giriusantanaitis',
-  designer: 'https://tomas.gorjux.net',
+  designer: 'https://tradsiee.com',
   sunBearCaseStudy: 'https://orangutanfoundation.org.au/operation-sun-bear-borneo/',
 } as const;
 

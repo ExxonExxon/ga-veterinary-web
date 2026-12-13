@@ -1,13 +1,14 @@
 // Structured data for the home page, ported verbatim from the committed
 // src/index.html. One entity per export so later pages can reuse or extend them.
 
+import { site } from './site';
 export const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://gamedical.com.au/#organization",
+  "@id": `${site.url}/#organization`,
   "name": "GA Medical Veterinary",
-  "url": "https://gamedical.com.au/",
-  "logo": "https://gamedical.com.au/logo.png",
+  "url": `${site.url}/`,
+  "logo": `${site.url}/logo.png`,
   "description": "I design and build custom surgical devices and instruments for wildlife, marine mammals, fish, and birds.",
   "contactPoint": {
     "@type": "ContactPoint",
@@ -63,29 +64,29 @@ export const organization = {
 export const webPage = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "@id": "https://gamedical.com.au/#webpage",
-  "url": "https://gamedical.com.au/",
+  "@id": `${site.url}/#webpage`,
+  "url": `${site.url}/`,
   "name": "GA Medical Veterinary | Custom Surgical Devices for Wildlife",
   "description": "I design and build custom surgical devices for wildlife, marine mammals, fish, and birds.",
   "isPartOf": {
     "@type": "WebSite",
-    "@id": "https://gamedical.com.au/#website"
+    "@id": `${site.url}/#website`
   },
   "about": {
-    "@id": "https://gamedical.com.au/#organization"
+    "@id": `${site.url}/#organization`
   }
 };
 
 export const breadcrumbList = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://gamedical.com.au/#breadcrumb",
+  "@id": `${site.url}/#breadcrumb`,
   "itemListElement": [
     {
       "@type": "ListItem",
       "position": 1,
       "name": "Home",
-      "item": "https://gamedical.com.au/"
+      "item": `${site.url}/`
     }
   ]
 };
@@ -93,9 +94,9 @@ export const breadcrumbList = {
 export const webSite = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://gamedical.com.au/#website",
+  "@id": `${site.url}/#website`,
   "name": "GA Medical Veterinary",
-  "url": "https://gamedical.com.au/"
+  "url": `${site.url}/`
 };
 
 export const homeJsonLd = [organization, webPage, breadcrumbList, webSite];

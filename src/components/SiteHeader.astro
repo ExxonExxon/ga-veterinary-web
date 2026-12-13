@@ -78,6 +78,60 @@ const navLinks = [
       </button>
     </div>
   </nav>
+
+  <!--
+    No-JavaScript fallback. The toggle can only open the dialog with JS, so with
+    scripting off these same links are rendered in flow under the header bar.
+    They carry the `hidden` attribute and are revealed only by the <noscript>
+    style below, so a JS visitor never sees or lays out this node.
+  -->
+  <noscript>
+    <style>
+      /* Parsed only when scripting is disabled. */
+      #mobile-menu-open {
+        display: none !important;
+      }
+      @media (max-width: 767px) {
+        /* The fallback list makes the header taller than the bar. Let it take its
+           own space in the flow so page content starts below it instead of under
+           it; the hero's top padding for the fixed header becomes the gap. */
+        #main-header {
+          position: static;
+        }
+        /* Static puts the bar on the paper body instead of over the dark hero,
+           so the light nav colour it inherits there would be invisible. Use the
+           same ink-on-paper pair every other page's header already uses. */
+        body.on-dark-hero #main-header {
+          --nav-c: var(--ink);
+          --ring: var(--accent);
+        }
+        #nojs-nav {
+          display: block !important;
+        }
+      }
+    </style>
+    <nav id="nojs-nav" hidden aria-label="Mobile Navigation Menu" class="bg-paper border-t border-line">
+      <ul class="max-w-6xl mx-auto px-6 py-2 flex flex-col">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="mobile-nav-link min-h-11 min-w-11 inline-flex items-center">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href={links.donate}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-nav-link min-h-11 min-w-11 inline-flex items-center font-bold text-accent">Donate</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </noscript>
 </header>
 
 <!-- Mobile Menu Overlay -->

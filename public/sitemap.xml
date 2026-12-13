@@ -1,33 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Every indexable route, and nothing else. /404.html is deliberately absent
+  (it is noindex, follow). No changefreq or priority: Google ignores both.
+
+  Paths are the legacy WordPress paths, kept so the URLs survive cutover, plus
+  the routes the old site never had. lastmod is the date the content at that
+  URL was last written, not the build date. Re-check it at deploy time.
+-->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://gamedical.com.au/</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://gamedical.com.au/about.html</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gamedical.com.au/projects.html</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://gamedical.com.au/contact.html</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://gamedical.com.au/privacy.html</loc>
-    <lastmod>2026-07-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
-  </url>
+  <url><loc>https://gamedical.com.au/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/about/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/projects/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/bone-lever/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/craniotomyhook/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/needles/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/retractor/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/kocher-forceps/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/vgag/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/custom-instruments/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/our-capabilities/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/faq/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/contact/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://gamedical.com.au/privacy/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

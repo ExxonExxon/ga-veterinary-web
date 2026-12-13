@@ -1,0 +1,10 @@
+---
+// /craniotomyhook/ — legacy WordPress path, kept as a clean Astro route so the URL
+// survives cutover. Content and provenance: src/data/instruments.ts.
+import InstrumentPage from '../components/InstrumentPage.astro';
+import { instrumentBySlug } from '../data/instruments';
+
+const instrument = instrumentBySlug('craniotomyhook');
+---
+
+<InstrumentPage instrument={instrument} />

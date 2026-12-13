@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { organization, webSite } from '../data/aboutStructuredData';
+import { site } from '../data/site';
+
+const title = 'Instrument Prototyping & Manufacturing Capabilities | GA Medical';
+const description = 'Design for prototyping and manufacture, SolidWorks 3D modelling, multi-axis CNC, forging, finishing and partner quality standards for surgical instruments.';
+const url = new URL('/our-capabilities/', site.urlWithSlash).href;
+const blocks = [
+  organization,
+  webSite,
+  { '@context': 'https://schema.org', '@type': 'Service', name: 'Instrument prototyping and manufacturing', description, provider: { '@id': `${site.urlWithSlash}#organization` } },
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: title, description, isPartOf: { '@id': `${site.urlWithSlash}#website` }, about: { '@id': `${site.urlWithSlash}#organization` } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [ { '@type': 'ListItem', position: 1, name: 'Home', item: site.urlWithSlash }, { '@type': 'ListItem', position: 2, name: 'Capabilities', item: url } ] },
+];
+const design = [
+  { title: 'Design for prototyping', body: 'Often a design can be over-engineered, or developed for mass production. We keep that in mind and develop a design that can be fabricated cost-effectively, choosing the process that suits the device. A simple hand tool can sometimes be machined from pre-formed parts instead of setting up a CNC machine and an expensive single run.' },
+  { title: 'Design for manufacture', body: 'For the opposite case, our engineers can develop a design and manufacturing process for small batch runs or for mass production.' },
+  { title: 'SolidWorks 3D modelling', body: 'We use industry-standard engineering software to build realistic digital models for you to inspect and analyse.' },
+];
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/our-capabilities/" bodyClass="bg-paper on-dark-hero">
+  <Fragment slot="jsonld">{blocks.map((block) => <JsonLd data={block} />)}</Fragment>
+  <Fragment slot="hero">
+    <Hero variant="page" title="Capabilities" lede="Design, engineering and manufacturing for instruments that do not exist yet, and for the ones that need to be made properly." />
+  </Fragment>
+
+  <section class="space-y-12 md:space-y-16">
+    <SectionHead title="Design and engineering" />
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+      {design.map((item) => (
+        <Card class="p-8 md:p-9">
+          <h3 class="font-serif text-xl md:text-[1.35rem] font-medium tracking-tight leading-snug">{item.title}</h3>
+          <p class="mt-4 text-inkDim leading-relaxed text-[15px] md:text-base">{item.body}</p>
+        </Card>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-24 md:mt-40 space-y-8">
+    <SectionHead title="Manufacturing" />
+    <div class="max-w-3xl space-y-6 text-ink/90 leading-relaxed">
+      <p>Multi-axis CNC milling and turning, traditional hand-crafted forging, general machining and lathe work, welding, grinding, polishing and hand assembly, with specialised manufacturing engineers who take an instrument from raw material to an individually inspected finished tool.</p>
+      <ul class="list-disc pl-5 space-y-2 marker:text-accent">
+        <li>Thermal treatment in a controlled atmosphere</li><li>Gloss and matt finish</li><li>Electrolytic coatings</li><li>Laser marking</li><li>Micro-granular blasting</li><li>Passivation</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mt-24 md:mt-40 space-y-8">
+    <SectionHead title="Standards and certification" />
+    <p class="max-w-3xl text-ink/90 leading-relaxed">Many of our manufacturing partners are certified to ISO 9001, ISO 9002, EN 46002 and ISO 13485, which puts a quality management system behind the design and manufacture of medical devices. CE certification is also approved to many of our partners. This covers corrosion resistance during sterilisation and the selection of high-quality materials and finishing processes.</p>
+  </section>
+
+  <section class="mt-24 md:mt-40 space-y-8">
+    <SectionHead title="Protection of intellectual property" />
+    <div class="max-w-3xl space-y-6 text-ink/90 leading-relaxed">
+      <p>New ideas with commercial potential may need protection. We have experience protecting new ideas and developing a pathway towards a patent.</p>
+      <ul class="list-disc pl-5 space-y-2 marker:text-accent">
+        <li>Non-disclosure agreements</li><li>Drafting provisional patents, which give an initial year of protection to develop the idea</li><li>Avoiding disclosure</li><li>Access to our patent attorneys in Australia, Europe and the USA</li><li>Patenting and trademarking</li><li>Lodgement of legal documents for IP protection</li>
+      </ul>
+      <p><a class="text-accent underline underline-offset-4 hover:text-accentDeep" href="/faq/">See the FAQ</a>.</p>
+    </div>
+  </section>
+
+  <section class="mt-24 md:mt-40">
+    <Card class="p-8 md:p-14">
+      <div class="space-y-6 max-w-3xl">
+        <h2 class="font-serif text-3xl md:text-5xl font-medium tracking-tight leading-[1.12]">Talk about a project</h2>
+        <p class="text-inkDim leading-relaxed">Explore the process or get in touch to discuss your project.</p>
+        <div class="flex flex-wrap gap-4">
+          <Button variant="ghost" href="/custom-instruments/" label="Read how a project runs" arrow />
+          <Button href="/contact/" label="Start a conversation" arrow />
+        </div>
+      </div>
+    </Card>
+  </section>
+</BaseLayout>

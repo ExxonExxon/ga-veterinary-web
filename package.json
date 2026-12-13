@@ -6,7 +6,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "serve:dist": "node scripts/serve-dist.mjs"
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "audit:seo": "node scripts/seo-report.mjs --check",
+    "audit:redirects": "node scripts/verify-redirects.mjs",
+    "audit": "npm run build && npm run audit:seo && npm run audit:redirects"
   },
   "repository": {
     "type": "git",
@@ -19,28 +22,13 @@
   "homepage": "https://github.com/ExxonExxon/ga-veterinary-web#readme",
   "devDependencies": {
     "@playwright/test": "^1.62.0",
-    "@types/canvas-confetti": "^1.9.0",
-    "@types/d3-force": "^3.0.10",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "^6.0.5",
     "autoprefixer": "^10.5.0",
     "postcss": "^8.5.13",
     "sharp": "^0.35.3",
     "tailwindcss": "^3.4.19",
-    "typescript": "^7.0.2",
-    "vite": "^8.0.10"
+    "typescript": "^7.0.2"
   },
   "dependencies": {
-    "astro": "^7.4.14",
-    "canvas-confetti": "^1.9.4",
-    "clsx": "^2.1.1",
-    "d3-force": "^3.0.0",
-    "date-fns": "^4.4.0",
-    "jszip": "^3.10.1",
-    "lucide-react": "^1.33.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "tailwind-merge": "^3.6.0"
+    "astro": "^7.4.14"
   }
 }
