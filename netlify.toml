@@ -5,21 +5,21 @@
 # --- Security headers (SEO fix agent, audit 07) ---
 # CSP is already delivered as a <meta> in each page's <head>; it is intentionally
 # NOT duplicated as a header here to avoid breaking the Behold widget / Google Fonts
-# (see seo-audit/FIX-LOG.md H9). This repository cannot control HSTS on this
-# Netlify project: at production cutover the effective policy, including
-# includeSubDomains and preload, must be confirmed in the Netlify dashboard,
-# because it applies to every gamedical.com.au subdomain, including mail and
-# webmail.
+# (see seo-audit/FIX-LOG.md H9).
 [[headers]]
   for = "/*"
   [headers.values]
-    # Note: HSTS is set at site level in the Netlify project, not by this file.
-    # Netlify serves "max-age=31536000; includeSubDomains; preload" regardless of
-    # the value below, including when the line is removed entirely (measured on
-    # the live deploy, 13 December 2026). The declaration is kept to document
-    # intent; the effective policy must be set in the Netlify dashboard before
-    # production cutover.
-    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    # HSTS is set here, not in the Netlify dashboard: there is no HSTS control in
+    # the dashboard at all, and on a custom domain the value below is what Netlify
+    # serves. The three-part "includeSubDomains; preload" measured on
+    # *.netlify.app is forced by the netlify.app zone for every hostname on it,
+    # including hostnames with no site, and is not used for gamedical.com.au.
+    #
+    # Deliberately no includeSubDomains and no preload (owner decision,
+    # 14 December 2026): the domain carries 20 live hostnames belonging to several
+    # businesses, all riding one VentraIP wildcard certificate, and the website only
+    # serves the apex. See docs/hsts-decision-2026-12-14.md.
+    Strict-Transport-Security = "max-age=31536000"
     X-Content-Type-Options = "nosniff"
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
