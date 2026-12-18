@@ -26,7 +26,7 @@ const ROUTES = [
   '/vgag/',
 ];
 
-const ORIGIN = 'https://gamedical.com.au';
+const ORIGIN = 'https://ga-veterinary.com.au';
 
 test.describe('Relaunch routes', () => {
   // One viewport is enough for a route guard: the rest of the suite covers the

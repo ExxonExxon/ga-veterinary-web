@@ -1,7 +1,7 @@
 // scripts/redirect-map.mjs
 //
 // Single source of truth for what happens to the 46 legacy WordPress URLs of
-// gamedical.com.au when the Astro replacement goes live on VentraIP. Every other
+// ga-veterinary.com.au when the Astro replacement goes live on Netlify. Every other
 // artefact (public/_redirects, deploy/ventraip/redirects.conf) is generated from
 // this file, and scripts/verify-redirects.mjs fails when they disagree with it.
 //

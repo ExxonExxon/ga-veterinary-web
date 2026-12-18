@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const REPO = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(REPO, 'dist');
-const ORIGIN = (process.env.SITE_ORIGIN || 'https://gamedical.com.au').replace(/\/$/, '');
+const ORIGIN = (process.env.SITE_ORIGIN || 'https://ga-veterinary.com.au').replace(/\/$/, '');
 
 const argv = process.argv.slice(2);
 const argOf = (name) => {

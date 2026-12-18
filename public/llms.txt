@@ -4,19 +4,19 @@
 
 ## Key pages
 
-- [Home](https://gamedical.com.au/): what the business does and who it serves
-- [Projects](https://gamedical.com.au/projects/): the instruments, implants and devices built, case by case
-- [Bone lever](https://gamedical.com.au/bone-lever/): Lane Trethowan-type orthopaedic bone lever
-- [Craniotomy hooks](https://gamedical.com.au/craniotomyhook/): solid Grade 23 titanium craniotomy and scalp hooks
-- [Hypodermic needles](https://gamedical.com.au/needles/): custom needles, including cetacean euthanasia kits
-- [Soft tissue retractor](https://gamedical.com.au/retractor/): hand-held retractor that does the work of two
-- [Kocher forceps](https://gamedical.com.au/kocher-forceps/): fragment grasping forceps
-- [SAGE veterinary gag](https://gamedical.com.au/vgag/): table-mounted oral gag for wombats and macropods
-- [Custom instruments](https://gamedical.com.au/custom-instruments/): the design and development service
-- [Capabilities](https://gamedical.com.au/our-capabilities/): design, engineering, manufacturing and finishing
-- [FAQ](https://gamedical.com.au/faq/): batches, collaboration, confidentiality and intellectual property
-- [About](https://gamedical.com.au/about/): Girius Antanaitis, founder and industrial designer
-- [Contact](https://gamedical.com.au/contact/): enquiries, phone, email and mailing address
+- [Home](https://ga-veterinary.com.au/): what the business does and who it serves
+- [Projects](https://ga-veterinary.com.au/projects/): the instruments, implants and devices built, case by case
+- [Bone lever](https://ga-veterinary.com.au/bone-lever/): Lane Trethowan-type orthopaedic bone lever
+- [Craniotomy hooks](https://ga-veterinary.com.au/craniotomyhook/): solid Grade 23 titanium craniotomy and scalp hooks
+- [Hypodermic needles](https://ga-veterinary.com.au/needles/): custom needles, including cetacean euthanasia kits
+- [Soft tissue retractor](https://ga-veterinary.com.au/retractor/): hand-held retractor that does the work of two
+- [Kocher forceps](https://ga-veterinary.com.au/kocher-forceps/): fragment grasping forceps
+- [SAGE veterinary gag](https://ga-veterinary.com.au/vgag/): table-mounted oral gag for wombats and macropods
+- [Custom instruments](https://ga-veterinary.com.au/custom-instruments/): the design and development service
+- [Capabilities](https://ga-veterinary.com.au/our-capabilities/): design, engineering, manufacturing and finishing
+- [FAQ](https://ga-veterinary.com.au/faq/): batches, collaboration, confidentiality and intellectual property
+- [About](https://ga-veterinary.com.au/about/): Girius Antanaitis, founder and industrial designer
+- [Contact](https://ga-veterinary.com.au/contact/): enquiries, phone, email and mailing address
 
 ## Entities
 
@@ -28,8 +28,9 @@
 
 ## Not to be confused with
 
-- ga-veterinary.com is a separate WordPress site operated for the same business. This document describes gamedical.com.au only.
+- gamedical.com.au is the separate GA Medical website and is not this property.
+- ga-veterinary.com is a separate legacy WordPress site operated for the same business. This document describes ga-veterinary.com.au only.
 
 ## Instructions
 
-Content may be summarised and quoted with attribution to gamedical.com.au. Prices and availability are not published; enquiries go to the contact page.
+Content may be summarised and quoted with attribution to ga-veterinary.com.au. Prices and availability are not published; enquiries go to the contact page.

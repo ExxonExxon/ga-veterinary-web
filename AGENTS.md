@@ -4,7 +4,7 @@
 
 **GA Medical Veterinary** (`ga-veterinary-web`) is the marketing site for Girius Antanaitis' micro business: bespoke surgical instruments and implants designed and manufactured for wildlife, marine mammals, fish, and avian patients (koala dental tools, whale needles, fixation pins, avian leg bands, sun-bear pelvic implant).
 
-Production today is still the old WordPress site at https://gamedical.com.au, on the client's VentraIP hosting. This repository is the replacement: it is built and published to https://ga-veterinary.netlify.app, on the Netlify project `ga-veterinary` (managed by Tradsiee), and it has **never served the apex domain**. The apex DNS cutover is pending the owner's approval — see `docs/dns-cutover-plan-2026-12-14.md`. The Astro port lives on branch `relaunch/astro`. Do not describe the repository as live, and do not deploy without the owner's approval.
+Production today is still the old GA Veterinary WordPress site at https://ga-veterinary.com, on the client's VentraIP hosting; `ga-veterinary.com.au` currently redirects there. This repository is the replacement: it is built and published to https://ga-veterinary.netlify.app, on the Netlify project `ga-veterinary` (managed by Tradsiee), and it has **never served the production domain**. The target is **https://ga-veterinary.com.au** (with `www` redirecting to the apex). `gamedical.com.au` is the separate GA Medical website and must remain untouched. The apex DNS cutover is pending the owner's approval. The Astro port lives on branch `relaunch/astro`. Do not describe the repository as live, and do not deploy without the owner's approval.
 
 Audiences: wildlife vets seeking instruments, sponsors/donors, and the general public browsing the portfolio. The site leads with craft and engineering — there is no booking or storefront.
 
@@ -72,7 +72,7 @@ npx playwright test tests/<file>.spec.js  # run one spec during development
 - Raw/unoptimized photos live in the `GA Veterinray Webiste  Photos/` folder — never reference them from the site or commit them into `src/assets`.
 
 ### Head, SEO & sharing
-- Per-page unique `<title>` and meta description (140–155 chars); canonical + `hreflang="en-AU"`, Open Graph and Twitter card tags with absolute `https://gamedical.com.au/…` URLs.
+- Per-page unique `<title>` and meta description (140–155 chars); canonical + `hreflang="en-AU"`, Open Graph and Twitter card tags with absolute `https://ga-veterinary.com.au/…` URLs.
 - JSON-LD structured data per page: `Organization` + `WebSite` (shared `@id`), `WebPage`, and a page-specific `BreadcrumbList`. Keep `@id`s consistent between pages. Page-specific graphs live beside their page in `src/data/*StructuredData.ts`.
 - The CSP is one constant in `src/data/site.ts`, emitted as a `<meta>` by `BaseLayout` and deliberately not duplicated as a header in `netlify.toml` (see `seo-audit/FIX-LOG.md` H9). It must keep allowing `behold.so` (Instagram widget) and Google Fonts.
 - `public/sitemap.xml` lists exactly the indexable routes; `scripts/seo-report.mjs` fails when it and the build disagree. `robots.txt` stays permissive and names the AI crawlers. `llms.txt` describes the business and the key pages.
@@ -94,5 +94,5 @@ npx playwright test tests/<file>.spec.js  # run one spec during development
 - The Playwright suite (tests in `tests/`, 6 viewports 375→1920, `workers: 1`) runs against the **built** site: `playwright.config.js` builds and starts `scripts/serve-dist.mjs` on `localhost:5173`. Astro 7's own dev and preview commands background themselves, which is why the static server exists. The full suite takes about five minutes — run a targeted spec during iteration and the full suite before finishing.
 - Before claiming a change works: run `npm run build` and the relevant tests, and confirm the visual result in the browser at mobile and desktop widths.
 - Commit style is conventional commits (`feat:`, `fix(scope):`, `chore:`); follow the contributing flow in `README.md`. `dist/`, `node_modules/`, `.env`, screenshot/audit output and other artifacts are git-ignored — don't commit them. The GitHub remote (`github.com/ExxonExxon/ga-veterinary-web`) is **public**, so internal notes, client data, DNS exports and audit artefacts must stay out of it.
-- The repository is connected to the Netlify project with auto-publishing on branch `main`, and `main` still holds the superseded Vite site. No push to `main` may happen without an explicit decision, because a push deploys.
+- The repository is connected to the Netlify project with auto-publishing on branch `relaunch/astro`. `main` still holds the superseded Vite site; no push to `main` may happen without an explicit decision, because that could publish the wrong site.
 - Work on a branch. `main` is never a working branch, and nothing is pushed or deployed without the owner's approval.

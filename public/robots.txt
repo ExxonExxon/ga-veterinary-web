@@ -15,4 +15,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://gamedical.com.au/sitemap.xml
+Sitemap: https://ga-veterinary.com.au/sitemap.xml

@@ -5,11 +5,12 @@
 // Canonical origin, defined once. `SITE_ORIGIN` overrides it at build time and
 // is read by astro.config.mjs too, so `site` (and every absolute URL derived
 // from it) moves with the config instead of being typed twice. The default is
-// the live production domain: this site replaces gamedical.com.au.
+// the production domain: this site is the GA Veterinary site at ga-veterinary.com.au.
+// gamedical.com.au is the separate GA Medical website and is not part of this build.
 const buildEnv =
   (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
 
-export const origin = (buildEnv.SITE_ORIGIN ?? 'https://gamedical.com.au').replace(/\/+$/, '');
+export const origin = (buildEnv.SITE_ORIGIN ?? 'https://ga-veterinary.com.au').replace(/\/+$/, '');
 
 export const site = {
   name: 'GA Medical Veterinary',

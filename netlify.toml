@@ -13,7 +13,7 @@
     # the dashboard at all, and on a custom domain the value below is what Netlify
     # serves. The three-part "includeSubDomains; preload" measured on
     # *.netlify.app is forced by the netlify.app zone for every hostname on it,
-    # including hostnames with no site, and is not used for gamedical.com.au.
+    # including hostnames with no site, and is not used for ga-veterinary.com.au.
     #
     # Deliberately no includeSubDomains and no preload (owner decision,
     # 14 December 2026): the domain carries 20 live hostnames belonging to several

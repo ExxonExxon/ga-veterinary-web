@@ -87,9 +87,9 @@ See [Commits](https://github.com/ExxonExxon/ga-veterinary-web/commits/main) and 
 
 ## Links
 
-- Production today (old WordPress site, on VentraIP): https://gamedical.com.au
+- Production today (old GA Veterinary WordPress site, on VentraIP): https://ga-veterinary.com (`ga-veterinary.com.au` redirects to it)
 - This build, published on Netlify (project `ga-veterinary`): https://ga-veterinary.netlify.app
-- Not live on the apex domain: the DNS cutover of `gamedical.com.au` is pending the owner's approval, and nothing is deployed without it (see `docs/dns-cutover-plan-2026-12-14.md`).
+- Not live on the production domain yet: the DNS cutover of `ga-veterinary.com.au` is pending the owner's approval, and nothing is deployed without it. `gamedical.com.au` is the separate GA Medical website and is not touched by this project.
 - Repository: https://github.com/ExxonExxon/ga-veterinary-web
 - Issue tracker: https://github.com/ExxonExxon/ga-veterinary-web/issues
 
